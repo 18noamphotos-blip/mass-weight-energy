@@ -1,0 +1,3001 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>מסה, משקל ואנרגיית גובה — מדריך לימוד אינטראקטיבי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Riso style tokens */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Hebrew-first font pairing preserving Riso hierarchy */
+      --font-headline: 'Heebo', sans-serif;
+      --font-body: 'Heebo', sans-serif;
+      --font-label: 'Heebo', 'Space Mono', monospace;
+      --font-mono: 'Space Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --misregister: -3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --offset-pink: -5px 5px 0 var(--secondary);
+      --offset-blue: -5px 5px 0 var(--primary);
+      --offset-sm: -3px 3px 0 var(--primary);
+      --offset-pink-sm: -3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* 2. Shared semantic, scale, spacing, and motion tokens */
+      --positive: #0f7b4c;
+      --positive-bg: #e3f5ec;
+      --warning: #9e4b00;
+      --warning-bg: #fff1db;
+      --error-bg: #fdebec;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      letter-spacing: 0;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    h1.misregister {
+      font-size: var(--display-size);
+    }
+
+    h2.misregister {
+      font-size: var(--headline-size);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.3;
+    }
+
+    .stamp-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .stamp-source {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .highlight-flood {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+
+    .kicker-magenta {
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    /* Ink Blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-alt {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-recessed {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(-1px, 1px);
+      box-shadow: -1px 1px 0 var(--primary);
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(-1px, 1px);
+      box-shadow: -1px 1px 0 var(--primary);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-outline.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-pink-sm);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Header & Controls */
+    .site-header {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--ink-border);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .deck {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .control-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .difficulty-panel {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .difficulty-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .difficulty-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Progress Tracker */
+    .progress-panel {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      height: 16px;
+      width: 100%;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .progress-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-mini {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .stat-mini-label {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .stat-mini-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    /* Chapter quick nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    .nav-chip.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Sections */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--ink-border);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .chapter-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .level-callout {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .level-callout-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--body-size);
+    }
+
+    table.riso-table th {
+      text-align: right;
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+      background: var(--surface-container);
+    }
+
+    table.riso-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.riso-table tr.row-highlight td {
+      background: var(--surface-container-high);
+      font-weight: 500;
+    }
+
+    /* Card Grids & Container Queries */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 500px) {
+      .lab-inner-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Interactive Controls */
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 90px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    input[type="number"], select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    select {
+      font-family: var(--font-body);
+      padding-left: var(--space-lg);
+    }
+
+    .planet-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .figures-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--offset-sm);
+    }
+
+    .figure-tile-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .figure-tile-val {
+      font-family: var(--font-mono);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+      margin: var(--space-xs) 0;
+    }
+
+    /* SVG Visualizations */
+    .viz-box {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 240px;
+      display: block;
+    }
+
+    .chart-stage {
+      width: 100%;
+      min-height: 260px;
+      display: block;
+    }
+
+    .overprint-bar {
+      mix-blend-mode: multiply;
+    }
+
+    /* Interactive Question Box */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .option-btn.selected {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm);
+      font-weight: 700;
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .feedback-box {
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .feedback-box.ok {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+
+    .feedback-box.err {
+      background: var(--error-bg);
+      color: var(--on-surface);
+    }
+
+    /* Scientific Inquiry Experiment Designer */
+    .inquiry-terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .inquiry-term-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .inquiry-term-card:nth-child(even) {
+      background: var(--surface-container-high);
+    }
+
+    .classifier-rows {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .classifier-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .flashcard {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+    }
+
+    .flashcard:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .flashcard.mastered {
+      box-shadow: var(--offset-sm);
+    }
+
+    .flashcard-answer {
+      background: var(--surface-container);
+      border-right: 4px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Final Exam */
+    .exam-questions-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .exam-summary-banner {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .distractor-list {
+      margin: var(--space-xs) 0 0 0;
+      padding-right: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile responsiveness */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .control-bar,
+      .lab-grid,
+      .classifier-row {
+        grid-template-columns: 1fr;
+      }
+      .progress-stats {
+        grid-template-columns: 1fr;
+      }
+      .planet-buttons {
+        grid-template-columns: 1fr;
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER & CONTROL STRIP -->
+    <header class="site-header" id="top">
+      <div class="header-top">
+        <span class="stamp">פיזיקה וחקר מדעי · מסה, משקל ואנרגיית גובה</span>
+        <span class="stamp stamp-yellow" id="active-level-badge">רמה נוכחית: בינונית</span>
+      </div>
+
+      <h1 class="misregister">מסה, משקל ואנרגיית גובה</h1>
+      <p class="deck">
+        מדריך לימוד אינטראקטיבי בחמישה פרקים קצרים: להבין מה נשאר קבוע במסע לירח, מדוע חפץ כבד או גבוה אוצר יותר אנרגיה, ואיך בודקים זאת במעבדה לפי כללי החקר המדעי.
+      </p>
+
+      <div class="control-bar">
+        <!-- Difficulty Selector -->
+        <section class="ink-block difficulty-panel" aria-labelledby="diff-heading">
+          <h3 id="diff-heading">בחירת רמת קושי</h3>
+          <div class="difficulty-buttons" role="group" aria-label="בחירת רמת קושי">
+            <button type="button" class="btn btn-outline" id="diff-btn-basic" onclick="setDifficulty('basic')">בסיסית</button>
+            <button type="button" class="btn btn-outline active" id="diff-btn-medium" onclick="setDifficulty('medium')">בינונית</button>
+            <button type="button" class="btn btn-outline" id="diff-btn-hard" onclick="setDifficulty('hard')">מאתגרת</button>
+          </div>
+          <p class="difficulty-desc" id="difficulty-description">
+            רמה בינונית: שימוש בנוסחאות <bdi dir="ltr">W = m · g</bdi> ו-<bdi dir="ltr">E<sub>h</sub> = m · g · h</bdi>, השוואה בין כוכבי לכת ויישום בידוד משתנים.
+          </p>
+        </section>
+
+        <!-- Personal Progress Meter -->
+        <section class="ink-block-alt progress-panel" aria-labelledby="progress-heading">
+          <div class="progress-header">
+            <h3 id="progress-heading">מד התקדמות אישי</h3>
+            <span class="mono-num" id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-stats">
+            <div class="stat-mini">
+              <span class="stat-mini-label">פרקים</span>
+              <span class="stat-mini-val" id="stat-chapters">0 / 5</span>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-label">כרטיסיות ידע</span>
+              <span class="stat-mini-val" id="stat-cards">0 / 8</span>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-label">תרגול ומבחן</span>
+              <span class="stat-mini-val" id="stat-quizzes">0 / 5</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <span class="kicker-magenta" id="progress-hint">התחל מהפרק הראשון או קפוץ ישירות למעבדות.</span>
+            <button type="button" class="btn btn-outline" id="reset-progress-btn" onclick="handleResetProgress(this)" data-armed="false">אפס התקדמות</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Quick Jump Links (all content remains visible in scroll flow) -->
+      <nav class="chapter-nav" aria-label="ניווט מהיר לפרקי הלימוד">
+        <a class="nav-chip" id="nav-ch1" href="#ch1">1. מסה מול משקל</a>
+        <a class="nav-chip" id="nav-ch2" href="#ch2">2. מעבדת הכבידה</a>
+        <a class="nav-chip" id="nav-ch3" href="#ch3">3. אנרגיית גובה</a>
+        <a class="nav-chip" id="nav-ch4" href="#ch4">4. החקר המדעי</a>
+        <a class="nav-chip" id="nav-ch5" href="#ch5">5. סיכום וטעויות נפוצות</a>
+        <a class="nav-chip" href="#flashcards-section">כרטיסיות ידע</a>
+        <a class="nav-chip" href="#final-exam-section">מבחן מסכם</a>
+      </nav>
+    </header>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter-section" id="ch1" aria-labelledby="ch1-title">
+      <div class="chapter-header">
+        <div class="chapter-title-wrap">
+          <span class="stamp">פרק 1 מתוך 5</span>
+          <h2 class="misregister" id="ch1-title">מסה מול משקל: מה קבוע בגוף ומה משתנה בחלל?</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="complete-btn-ch1" onclick="toggleChapterComplete('ch1')">סמן פרק כנלמד</button>
+      </div>
+
+      <p>
+        בחיי היומיום אנו אומרים ״התיק שוקל 5 קילו״, אך בפיזיקה יש הפרדה חדה בין שני גדלים שונים לחלוטין:
+        <span class="highlight-flood">המסה</span> מתארת כמה חומר יש בגוף, ואילו <span class="highlight-flood">המשקל</span> הוא כוח המשיכה שכדור הארץ (או כוכב לכת אחר) מפעיל על אותו חומר.
+      </p>
+
+      <div class="ink-block">
+        <div class="table-wrap">
+          <table class="riso-table">
+            <thead>
+              <tr>
+                <th>מאפיין</th>
+                <th>מסה (<bdi dir="ltr">m</bdi>)</th>
+                <th>משקל (<bdi dir="ltr">W</bdi> או <bdi dir="ltr">F<sub>g</sub></bdi>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>מהי ההגדרה המדעית?</strong></td>
+                <td>כמות החומר שממנה מורכב הגוף.</td>
+                <td>כוח הכבידה שגרם שמיים מפעיל על הגוף.</td>
+              </tr>
+              <tr>
+                <td><strong>יחידת מדידה תקנית</strong></td>
+                <td>קילוגרם (<bdi dir="ltr">kg</bdi>) או גרם (<bdi dir="ltr">g</bdi>).</td>
+                <td>ניוטון (<bdi dir="ltr">N</bdi>).</td>
+              </tr>
+              <tr>
+                <td><strong>מכשיר מדידה</strong></td>
+                <td>מאזניים (משווים מסה למסה תקנית).</td>
+                <td>מד-כוח / דינמומטר (מודד מתיחת קפיץ מכוח).</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>האם משתנה על הירח?</strong></td>
+                <td><strong>לא!</strong> כמות החומר אינה משתנה בשום מקום ביקום.</td>
+                <td><strong>כן!</strong> על הירח הכבידה קטנה פי 6, ולכן גם המשקל קטן פי 6.</td>
+              </tr>
+              <tr>
+                <td><strong>הקשר המתמטי</strong></td>
+                <td><bdi dir="ltr">m = W / g</bdi></td>
+                <td><bdi dir="ltr">W = m · g</bdi> (על כדור הארץ <bdi dir="ltr">g ≈ 10 N/kg</bdi>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <span class="stamp-source">מקור: עקרונות הפיזיקה הקלאסית והוראת המדעים — מסה ומשקל (נושא המחברת; ראו הערת מקורות בתחתית)</span>
+      </div>
+
+      <div class="level-callout" id="ch1-level-note"></div>
+
+      <div class="quiz-card" id="quiz-ch1">
+        <div>
+          <span class="kicker-magenta">שאלת בדיקה עצמית · פרק 1</span>
+          <h3 id="q-ch1-prompt">טוען שאלה…</h3>
+        </div>
+        <div class="options-list" id="q-ch1-options"></div>
+        <div id="q-ch1-feedback" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter-section" id="ch2" aria-labelledby="ch2-title">
+      <div class="chapter-header">
+        <div class="chapter-title-wrap">
+          <span class="stamp">פרק 2 מתוך 5</span>
+          <h2 class="misregister" id="ch2-title">השוואה חזותית: מאזניים מול מד-כוח על כוכבי לכת שונים</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="complete-btn-ch2" onclick="toggleChapterComplete('ch2')">סמן פרק כנלמד</button>
+      </div>
+
+      <p>
+        על כדור הארץ, כל קילוגרם אחד נמשך בכוח של כ-<bdi dir="ltr">10 N</bdi> (<bdi dir="ltr">g ≈ 10 N/kg</bdi>; מדויק יותר <bdi dir="ltr">9.8 N/kg</bdi>).
+        מכיוון שהקשר בין משקל למסה על אותו כוכב הוא יחס ישר, הכפלת המסה מכפילה גם את המשקל — וככל שעוצמת הכבידה <bdi dir="ltr">g</bdi> גדולה יותר, שיפוע הגרף תלול יותר.
+      </p>
+
+      <div class="lab-grid">
+        <!-- Controls -->
+        <div class="ink-block-alt controls-stack">
+          <h3>מעבדת השוואה: שנה מסה וכוכב לכת</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="mass-slider">בחירת מסת הגוף (<bdi dir="ltr">kg</bdi>)</label>
+            <div class="slider-pair">
+              <input type="range" id="mass-slider" min="1" max="80" step="1" value="10" oninput="syncMassFromSlider(this.value)">
+              <input type="number" id="mass-number" min="1" max="80" step="1" value="10" oninput="syncMassFromNumber(this.value)" aria-label="ערך מסה בקילוגרם">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">בחירת גרם שמיים (קובע את <bdi dir="ltr">g</bdi>)</span>
+            <div class="planet-buttons" role="group" aria-label="בחירת גרם שמיים">
+              <button type="button" class="btn btn-outline active" id="planet-earth" onclick="selectPlanet('earth')">כדור הארץ (<bdi dir="ltr">10</bdi>)</button>
+              <button type="button" class="btn btn-outline" id="planet-moon" onclick="selectPlanet('moon')">הירח (<bdi dir="ltr">1.6</bdi>)</button>
+              <button type="button" class="btn btn-outline" id="planet-mars" onclick="selectPlanet('mars')">מאדים (<bdi dir="ltr">3.7</bdi>)</button>
+              <button type="button" class="btn btn-outline" id="planet-jupiter" onclick="selectPlanet('jupiter')">צדק (<bdi dir="ltr">24.8</bdi>)</button>
+            </div>
+          </div>
+
+          <div class="figures-row">
+            <div class="figure-tile">
+              <span class="figure-tile-label">מסה (קבועה!)</span>
+              <span class="figure-tile-val" id="out-mass"><bdi dir="ltr">10 kg</bdi></span>
+            </div>
+            <div class="figure-tile">
+              <span class="figure-tile-label">משקל במקום הנבחר</span>
+              <span class="figure-tile-val" id="out-weight"><bdi dir="ltr">100 N</bdi></span>
+            </div>
+            <div class="figure-tile">
+              <span class="figure-tile-label">עוצמת כבידה (<bdi dir="ltr">g</bdi>)</span>
+              <span class="figure-tile-val" id="out-g"><bdi dir="ltr">10 N/kg</bdi></span>
+            </div>
+          </div>
+
+          <span class="stamp-source">מקור: חוק הכבידה על פני כוכבי הלכת וקשר <bdi dir="ltr">W = m · g</bdi> (נושא המחברת)</span>
+        </div>
+
+        <!-- Visuals: SVG Balance + Dynamometer + Graph -->
+        <div class="viz-box">
+          <h3>המחשה: מאזניים (שומרים על קריאה קבועה) מול דינמומטר (נמתח לפי הכבידה)</h3>
+          <svg id="gravity-svg" class="svg-stage" viewBox="0 0 560 220" role="img" aria-label="השוואה חזותית בין מאזניים למד-כוח">
+            <!-- Left Side: Balance Scale (Mass) -->
+            <g transform="translate(20, 15)">
+              <rect x="0" y="0" width="230" height="190" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="115" y="24" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">מאזניים — מודדים מסה (kg)</text>
+              <!-- Base -->
+              <rect x="75" y="160" width="80" height="14" rx="3" fill="var(--on-surface)"></rect>
+              <rect x="111" y="65" width="8" height="95" fill="var(--on-surface)"></rect>
+              <!-- Beam (balanced!) -->
+              <line x1="40" y1="70" x2="190" y2="70" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"></line>
+              <circle cx="115" cy="70" r="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"></circle>
+              <!-- Left pan: Object -->
+              <line x1="45" y1="70" x2="32" y2="115" stroke="var(--outline)" stroke-width="1.5"></line>
+              <line x1="45" y1="70" x2="58" y2="115" stroke="var(--outline)" stroke-width="1.5"></line>
+              <rect x="24" y="115" width="42" height="7" fill="var(--on-surface)"></rect>
+              <rect id="scale-block" x="31" y="88" width="28" height="27" rx="3" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2"></rect>
+              <!-- Right pan: Counterweights -->
+              <line x1="185" y1="70" x2="172" y2="115" stroke="var(--outline)" stroke-width="1.5"></line>
+              <line x1="185" y1="70" x2="198" y2="115" stroke="var(--outline)" stroke-width="1.5"></line>
+              <rect x="164" y="115" width="42" height="7" fill="var(--on-surface)"></rect>
+              <rect x="171" y="92" width="28" height="23" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text id="svg-mass-readout" x="115" y="150" text-anchor="middle" fill="var(--primary)" font-family="Space Mono, monospace" font-size="14" font-weight="700">10 kg</text>
+            </g>
+
+            <!-- Right Side: Spring Dynamometer (Weight) -->
+            <g transform="translate(275, 15)">
+              <rect x="0" y="0" width="265" height="190" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="132" y="24" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">מד-כוח (דינמומטר) — מודד משקל (N)</text>
+              <!-- Hook top -->
+              <rect x="118" y="38" width="28" height="8" rx="3" fill="var(--on-surface)"></rect>
+              <!-- Scale plate -->
+              <rect x="155" y="48" width="75" height="128" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></rect>
+              <!-- Ticks -->
+              <line x1="158" y1="62" x2="168" y2="62" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="158" y1="90" x2="168" y2="90" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="158" y1="118" x2="168" y2="118" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="158" y1="146" x2="168" y2="146" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <text x="224" y="66" text-anchor="end" font-size="10" fill="var(--on-surface-variant)" font-family="Space Mono, monospace">0 N</text>
+              <text x="224" y="150" text-anchor="end" font-size="10" fill="var(--on-surface-variant)" font-family="Space Mono, monospace">2000 N</text>
+              <!-- Dynamic Spring path -->
+              <path id="svg-spring-path" d="M 132 46 L 132 80" fill="none" stroke="var(--data-2)" stroke-width="3" stroke-linejoin="round"></path>
+              <!-- Pointer & Mass Hanging -->
+              <g id="svg-weight-hang" transform="translate(0, 0)">
+                <line x1="132" y1="80" x2="168" y2="80" stroke="var(--tertiary)" stroke-width="3"></line>
+                <rect x="116" y="80" width="32" height="24" rx="3" fill="var(--data-2)" stroke="var(--outline)" stroke-width="2"></rect>
+              </g>
+              <text id="svg-weight-readout" x="192" y="170" text-anchor="middle" fill="var(--tertiary)" font-family="Space Mono, monospace" font-size="13" font-weight="700">100 N</text>
+            </g>
+          </svg>
+
+          <h3>גרף היחס הישר: משקל (<bdi dir="ltr">N</bdi>) כתלות במסה (<bdi dir="ltr">kg</bdi>)</h3>
+          <svg id="weight-chart-svg" class="chart-stage" viewBox="0 0 560 250" role="img" aria-label="גרף ליניארי המשווה משקל כתלות במסה על פני כוכבי לכת שונים">
+            <!-- Axes and lines populated cleanly by JS -->
+          </svg>
+        </div>
+      </div>
+
+      <div class="level-callout" id="ch2-level-note"></div>
+
+      <div class="quiz-card" id="quiz-ch2">
+        <div>
+          <span class="kicker-magenta">שאלת בדיקה עצמית · פרק 2</span>
+          <h3 id="q-ch2-prompt">טוען שאלה…</h3>
+        </div>
+        <div class="options-list" id="q-ch2-options"></div>
+        <div id="q-ch2-feedback" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter-section" id="ch3" aria-labelledby="ch3-title">
+      <div class="chapter-header">
+        <div class="chapter-title-wrap">
+          <span class="stamp">פרק 3 מתוך 5</span>
+          <h2 class="misregister" id="ch3-title">אנרגיית גובה (אנרגיה פוטנציאלית כובדית) והמרתה לתנועה</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="complete-btn-ch3" onclick="toggleChapterComplete('ch3')">סמן פרק כנלמד</button>
+      </div>
+
+      <p>
+        כאשר מרימים גוף מעל פני הקרקע (או מעל משטח ייחוס מוגדר), משקיעים עבודה כנגד כוח הכבידה. העבודה הזו נאגרת בגוף כ<span class="highlight-flood">אנרגיית גובה (<bdi dir="ltr">E<sub>h</sub></bdi>)</span>.
+        ככל שמסת הגוף גדולה יותר או שהוא נמצא גבוה יותר, אנרגיית הגובה שלו גדלה ביחס ישר:
+        <bdi dir="ltr">E<sub>h</sub> = m · g · h = W · h</bdi> (ביחידות ג'ול, <bdi dir="ltr">J</bdi>).
+      </p>
+
+      <div class="lab-grid">
+        <div class="ink-block controls-stack">
+          <h3>סימולטור אנרגיית גובה ונפילה חופשית</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="eh-mass-slider">מסת הגוף (<bdi dir="ltr">kg</bdi>)</label>
+            <div class="slider-pair">
+              <input type="range" id="eh-mass-slider" min="1" max="50" step="1" value="10" oninput="syncEhMassFromSlider(this.value)">
+              <input type="number" id="eh-mass-number" min="1" max="50" step="1" value="10" oninput="syncEhMassFromNumber(this.value)" aria-label="מסה בסימולטור גובה">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="eh-height-slider">גובה התחלתי מעל הקרקע (<bdi dir="ltr">m</bdi>)</label>
+            <div class="slider-pair">
+              <input type="range" id="eh-height-slider" min="2" max="20" step="1" value="12" oninput="syncEhHeightFromSlider(this.value)">
+              <input type="number" id="eh-height-number" min="2" max="20" step="1" value="12" oninput="syncEhHeightFromNumber(this.value)" aria-label="גובה התחלתי במטרים">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="eh-ref-select">בחירת מישור ייחוס (<bdi dir="ltr">h = 0</bdi>)</label>
+            <select id="eh-ref-select" onchange="updateEnergySim()">
+              <option value="0">פני הקרקע (<bdi dir="ltr">0 m</bdi>)</option>
+              <option value="2">גג שולחן / מרפסת בגובה <bdi dir="ltr">2 m</bdi></option>
+              <option value="5">במה מוגבהת בגובה <bdi dir="ltr">5 m</bdi></option>
+            </select>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" id="drop-btn" onclick="triggerDropAnimation()">שחרר גוף לנפילה!</button>
+            <button type="button" class="btn btn-secondary" onclick="resetDropAnimation()">החזר לגובה ההתחלתי</button>
+          </div>
+
+          <div class="figures-row">
+            <div class="figure-tile">
+              <span class="figure-tile-label">אנרגיית גובה (<bdi dir="ltr">E<sub>h</sub></bdi>)</span>
+              <span class="figure-tile-val" id="out-eh"><bdi dir="ltr">1200 J</bdi></span>
+            </div>
+            <div class="figure-tile">
+              <span class="figure-tile-label">אנרגיית תנועה (<bdi dir="ltr">E<sub>k</sub></bdi>)</span>
+              <span class="figure-tile-val" id="out-ek"><bdi dir="ltr">0 J</bdi></span>
+            </div>
+            <div class="figure-tile">
+              <span class="figure-tile-label">סך האנרגיה</span>
+              <span class="figure-tile-val" id="out-etot"><bdi dir="ltr">1200 J</bdi></span>
+            </div>
+          </div>
+          <span class="stamp-source">מקור: עקרונות אנרגיית גובה ושימור אנרגיה מכנית (נושא המחברת; <bdi dir="ltr">g = 10 N/kg</bdi>)</span>
+        </div>
+
+        <div class="viz-box">
+          <h3>המרת אנרגיית גובה לאנרגיית תנועה בזמן נפילה</h3>
+          <svg id="energy-svg" class="svg-stage" viewBox="0 0 560 270" role="img" aria-label="תרשים מגדל נפילה ועמודות אנרגיה">
+            <!-- Tower & Ruler -->
+            <rect x="25" y="15" width="235" height="240" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"></rect>
+            <line x1="65" y1="30" x2="65" y2="230" stroke="var(--outline)" stroke-width="2"></line>
+            <line x1="40" y1="230" x2="245" y2="230" stroke="var(--outline)" stroke-width="3"></line>
+            <text x="145" y="248" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">פני הקרקע (0 m)</text>
+            <!-- Reference Line -->
+            <line id="svg-ref-line" x1="40" y1="230" x2="245" y2="230" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 3"></line>
+            <text id="svg-ref-label" x="242" y="224" text-anchor="end" font-size="11" font-weight="700" fill="var(--tertiary)">מישור ייחוס</text>
+            <!-- Falling Ball -->
+            <circle id="svg-drop-ball" cx="155" cy="60" r="18" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2"></circle>
+            <text id="svg-ball-height-txt" x="155" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">12m</text>
+
+            <!-- Overprint Energy Bars -->
+            <g transform="translate(285, 15)">
+              <rect x="0" y="0" width="250" height="240" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="125" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">מאזן אנרגיה (בג'ול J)</text>
+              <!-- Baseline -->
+              <line x1="25" y1="205" x2="225" y2="205" stroke="var(--outline)" stroke-width="2"></line>
+              <!-- Bar 1: Eh -->
+              <rect id="bar-eh" class="overprint-bar" x="35" y="55" width="48" height="150" fill="var(--data-1)"></rect>
+              <text x="59" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">גובה (Eh)</text>
+              <!-- Bar 2: Ek -->
+              <rect id="bar-ek" class="overprint-bar" x="102" y="205" width="48" height="0" fill="var(--data-2)"></rect>
+              <text x="126" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)">תנועה (Ek)</text>
+              <!-- Bar 3: Total -->
+              <rect id="bar-etot" class="overprint-bar" x="169" y="55" width="48" height="150" fill="var(--data-3)"></rect>
+              <text x="193" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">כוללת</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="level-callout" id="ch3-level-note"></div>
+
+      <div class="quiz-card" id="quiz-ch3">
+        <div>
+          <span class="kicker-magenta">שאלת בדיקה עצמית · פרק 3</span>
+          <h3 id="q-ch3-prompt">טוען שאלה…</h3>
+        </div>
+        <div class="options-list" id="q-ch3-options"></div>
+        <div id="q-ch3-feedback" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: SCIENTIFIC INQUIRY GLOSSARY FROM NOTEBOOK -->
+    <section class="chapter-section" id="ch4" aria-labelledby="ch4-title">
+      <div class="chapter-header">
+        <div class="chapter-title-wrap">
+          <span class="stamp">פרק 4 מתוך 5 · מבוסס ישירות על המונחון במחברת</span>
+          <h2 class="misregister" id="ch4-title">איך חוקרים במעבדה? תהליך החקר המדעי</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="complete-btn-ch4" onclick="toggleChapterComplete('ch4')">סמן פרק כנלמד</button>
+      </div>
+
+      <p>
+        כדי לבדוק בפועל כיצד מסה או גובה משפיעים על המשקל או על אנרגיית הגובה, אי אפשר רק לנחש — יש לפעול על פי שלבי החקר המדעי כפי שמופיעים במונחון המקוצר שבמחברת.
+      </p>
+
+      <div class="inquiry-terms-grid">
+        <div class="inquiry-term-card">
+          <h3>1. שאלת חקר</h3>
+          <p>שאלה המובילה לחקירת הקשר בין גורמים משתנים במערכת, ומציגה את הגורמים המשתנים ואת כיוון הקשר ביניהם (בניסוי מבוקר או תצפית השוואתית). לדוגמה: <em>כיצד משפיע גובה השחרור של כדור על עומק השקע בארגז החול?</em></p>
+        </div>
+        <div class="inquiry-term-card">
+          <h3>2. בידוד משתנים</h3>
+          <p>זיהוי כל הגורמים שעשויים להשפיע במערכת, בחירת גורם אחד בלבד שנרצה לחקור (הגורם המשפיע), והשארת שאר הגורמים קבועים לאורך כל הניסוי — כדי לדעת בוודאות שכל שינוי נבע מהגורם המשפיע בלבד.</p>
+        </div>
+        <div class="inquiry-term-card">
+          <h3>3. משתנה לעומת גורם קבוע</h3>
+          <p><strong>גורמים קבועים:</strong> נשמרים קבועים לאורך כל הניסוי או התצפית. <strong>גורמים משתנים (משתנים):</strong> משתנים במכוון על ידי החוקר (משפיע) או כתוצאה מהשפעה במערכת (מושפע).</p>
+        </div>
+        <div class="inquiry-term-card">
+          <h3>4. גורם משפיע וגורם מושפע</h3>
+          <p><strong>גורם משפיע (משתנה בלתי תלוי):</strong> הגורם שהחוקר משנה באופן מכוון; הערכים השונים נקראים ״טיפולים״. <strong>גורם מושפע (משתנה תלוי):</strong> הגורם שאותו מודדים ואוספים עליו נתונים.</p>
+        </div>
+        <div class="inquiry-term-card">
+          <h3>5. השערת חקר (מנומקת)</h3>
+          <p>התשובה המשוערת לשאלת החקר המתארת את הקשר המצופה. בניגוד לניחוש, ההשערה נבנית על בסיס הידע המדעי של החוקר, ובניסוי בודקים אם לאשש או להפריך אותה.</p>
+        </div>
+        <div class="inquiry-term-card">
+          <h3>6. בקרה וקבוצת ביקורת</h3>
+          <p>פעולה המוכיחה שהשינוי בגורם המושפע מקורו בשינוי בגורם המשפיע ולא בגורם אחר. ללא בקרה התוצאות לא יהיו תקפות! קבוצת הביקורת זהה בכל התנאים לקבוצות הניסוי מלבד בגורם המשפיע (או השוואה בין טיפולים).</p>
+        </div>
+        <div class="inquiry-term-card">
+          <h3>7. חזרות</h3>
+          <p>פעולות למניעת שגיאות מדידה והגברת מהימנות התוצאות: א) חזרה על המדידה וחישוב ממוצע; ב) מדידת לפחות 3 פרטים/אתרים; ג) חזרה נוספת על הניסוי כולו וחישוב ממוצע.</p>
+        </div>
+        <div class="inquiry-term-card">
+          <h3>8–9. תוצאות ומסקנה</h3>
+          <p><strong>תוצאות החקר:</strong> נתונים וממצאים הנאספים בטבלאות ובתצלומים. <strong>מסקנה:</strong> תשובה מבוססת לשאלת החקר לאחר עיבוד הנתונים, תוך התייחסות מפורשת להשערת החקר (מאששת או מפריכה).</p>
+        </div>
+      </div>
+      <span class="stamp-source">מקור: מונחון לתהליך החקר המדעי (מקוצר) — הערה שמורה במחברת, סעיפים 1–9</span>
+
+      <!-- Interactive Experiment Designer -->
+      <div class="ink-block-alt controls-stack">
+        <h3>תרגול מעשי: תכנון מערך חקר על אנרגיית גובה ומשקל</h3>
+        <div class="field-group">
+          <label class="field-label" for="exp-scenario-select">בחר ניסוי מדעי לניתוח:</label>
+          <select id="exp-scenario-select" onchange="renderExperimentClassifier()">
+            <option value="sand">ניסוי א׳: כיצד משפיע גובה השחרור של משקולת על עומק השקע בחול?</option>
+            <option value="spring">ניסוי ב׳: כיצד משפיעה מסת המשקולת התלויה על התארכות קפיץ במד-כוח?</option>
+          </select>
+        </div>
+
+        <div class="classifier-rows" id="classifier-rows"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn btn-primary" onclick="checkExperimentClassifier()">בדוק תכנון ניסוי</button>
+          <span class="kicker-magenta" id="classifier-status"></span>
+        </div>
+        <div id="classifier-feedback" class="hidden"></div>
+      </div>
+
+      <div class="level-callout" id="ch4-level-note"></div>
+
+      <div class="quiz-card" id="quiz-ch4">
+        <div>
+          <span class="kicker-magenta">שאלת בדיקה עצמית · פרק 4</span>
+          <h3 id="q-ch4-prompt">טוען שאלה…</h3>
+        </div>
+        <div class="options-list" id="q-ch4-options"></div>
+        <div id="q-ch4-feedback" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="chapter-section" id="ch5" aria-labelledby="ch5-title">
+      <div class="chapter-header">
+        <div class="chapter-title-wrap">
+          <span class="stamp">פרק 5 מתוך 5</span>
+          <h2 class="misregister" id="ch5-title">סיכום והימנעות מטעויות נפוצות</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="complete-btn-ch5" onclick="toggleChapterComplete('ch5')">סמן פרק כנלמד</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="card-wrapper">
+          <article class="ink-block">
+            <h3>טעות 1: לומר ״מסה בניוטון״</h3>
+            <p>מסה נמדדת תמיד ב<bdi dir="ltr">kg</bdi> או <bdi dir="ltr">g</bdi> ואינה תלויה בכבידה. רק <strong>המשקל</strong> נמדד בניוטון (<bdi dir="ltr">N</bdi>) ומשתנה בין הירח לכדור הארץ.</p>
+            <span class="stamp-source">מקור: עקרונות הפיזיקה (נושא המחברת)</span>
+          </article>
+        </div>
+        <div class="card-wrapper">
+          <article class="ink-block-alt">
+            <h3>טעות 2: לשכוח את נקודת הייחוס בגובה</h3>
+            <p>אותו ספר המונח בגובה <bdi dir="ltr">1.5 m</bdi> מהרצפה הוא בעל אנרגיית גובה חיובית ביחס לרצפה, אך <bdi dir="ltr">0 J</bdi> ביחס למשטח שעליו הוא מונח.</p>
+            <span class="stamp-source">מקור: עקרונות אנרגיית גובה (נושא המחברת)</span>
+          </article>
+        </div>
+        <div class="card-wrapper">
+          <article class="ink-block">
+            <h3>טעות 3: לשנות שני משתנים יחד בניסוי</h3>
+            <p>אם משנים גם את המסה וגם את גובה השחרור בו-זמנית, לא נדע מה גרם לשינוי בעומק השקע — הפרה של עקרון <strong>בידוד המשתנים</strong>.</p>
+            <span class="stamp-source">מקור: מונחון החקר המדעי (המחברת), סעיף 2</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="level-callout" id="ch5-level-note"></div>
+    </section>
+
+    <!-- INTERACTIVE FLASHCARDS -->
+    <section class="chapter-section" id="flashcards-section" aria-labelledby="cards-title">
+      <div class="chapter-header">
+        <div class="chapter-title-wrap">
+          <span class="stamp">חזרה פעילה</span>
+          <h2 class="misregister" id="cards-title">כרטיסיות ידע אינטראקטיביות</h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);" role="group" aria-label="סינון כרטיסיות">
+          <button type="button" class="btn btn-outline active" id="filter-cards-all" onclick="setCardFilter('all')">הכל (8)</button>
+          <button type="button" class="btn btn-outline" id="filter-cards-todo" onclick="setCardFilter('todo')">ללימוד</button>
+          <button type="button" class="btn btn-outline" id="filter-cards-done" onclick="setCardFilter('done')">נשלטו</button>
+        </div>
+      </div>
+      <p>לחץ על ״הצג תשובה״ בכל כרטיסייה כדי לבדוק את עצמך, ולאחר מכן סמן ״נשלט״ כדי לעדכן את מד ההתקדמות האישי.</p>
+
+      <div class="flashcard-grid" id="flashcard-grid"></div>
+    </section>
+
+    <!-- FINAL EXAM -->
+    <section class="chapter-section" id="final-exam-section" aria-labelledby="exam-title">
+      <div class="chapter-header">
+        <div class="chapter-title-wrap">
+          <span class="stamp">בדיקת שליטה מלאה</span>
+          <h2 class="misregister" id="exam-title">מבחן מסכם — עם הסבר מלא לכל תשובה</h2>
+        </div>
+        <span class="stamp stamp-yellow" id="exam-level-tag">סט שאלות: בינונית (6 שאלות)</span>
+      </div>
+
+      <p>
+        המבחן מותאם לרמת הקושי שבחרת בראש העמוד. ענה על כל 6 השאלות ולאחר ההגשה תקבל ציון, ניתוח מפורט של התשובה הנכונה <strong>והסבר מדויק מדוע כל אחת מהאפשרויות האחרות שגויה</strong>.
+      </p>
+
+      <div id="exam-summary-container" class="hidden"></div>
+      <div class="exam-questions-stack" id="exam-questions-container"></div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+        <button type="button" class="btn btn-primary" id="submit-exam-btn" onclick="submitFinalExam()">בדוק מבחן והצג הסברים</button>
+        <button type="button" class="btn btn-secondary" onclick="resetFinalExam()">אפס תשובות במבחן</button>
+        <button type="button" class="btn btn-outline" onclick="exportStudyReport()">ייצא דוח למידה (TXT)</button>
+        <span class="kicker-magenta" id="exam-status-msg"></span>
+      </div>
+    </section>
+
+    <!-- FOOTER SOURCES -->
+    <footer class="site-footer" id="sources-footer">
+      <h3>מקורות המידע ואמינות מדעית</h3>
+      <p>
+        <strong>1. מונחון לתהליך החקר המדעי (מקוצר):</strong> הערה שמורה במחברת הכוללת את 9 מושגי הליבה (שאלת חקר, בידוד משתנים, משתנה לעומת גורם קבוע, גורם משפיע וגורם מושפע, השערת חקר מנומקת, בקרה וקבוצת ביקורת, חזרות, תוצאות ומסקנה) — שולבה במלואה בפרק 4, בכרטיסיות ובמבחן.
+      </p>
+      <p>
+        <strong>2. עקרונות הפיזיקה — מסה, משקל ואנרגיית גובה:</strong> מבוסס על עקרונות לימודי המדעים והפיזיקה התואמים לנושא המחברת. שקיפות מקורות: תמונות שצורפו למחברת סופקו כתגיות מיקום ללא תוכן קריא, ולכן כל ההסברים והדוגמאות הפיזיקליות נסמכים על עקרונות הפיזיקה התקניים וצוינו בהתאם בכל פרק.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backticks for defensive JS safety)
+    // =========================================================================
+    const PLANETS = {
+      earth:   { name: `כדור הארץ`, g: 10.0, color: `var(--data-1)` },
+      moon:    { name: `הירח`,      g: 1.6,  color: `var(--data-2)` },
+      mars:    { name: `מאדים`,     g: 3.7,  color: `var(--data-4)` },
+      jupiter: { name: `צדק`,       g: 24.8, color: `var(--data-3)` }
+    };
+
+    const DIFFICULTY_META = {
+      basic: {
+        label: `בסיסית`,
+        desc: `רמה בסיסית: היכרות איכותנית עם המושגים, הבחנה בין מאזניים למד-כוח, זיהוי יחידות מדידה וחישובים קלים בכפולות של 10.`
+      },
+      medium: {
+        label: `בינונית`,
+        desc: `רמה בינונית: שימוש בנוסחאות W = m · g ו-E_h = m · g · h, השוואה כמותית בין כוכבי לכת ויישום בידוד משתנים.`
+      },
+      hard: {
+        label: `מאתגרת`,
+        desc: `רמה מאתגרת: חישובים הפוכים, שינוי נקודת ייחוס באנרגיית גובה, ניתוח יחסים משתנים ובחינה ביקורתית של בקרה וחזרות.`
+      }
+    };
+
+    const LEVEL_NOTES = {
+      ch1: {
+        basic: `<strong>דגש לרמה בסיסית:</strong> זכרו את הכלל הפשוט — אם מעבירים כדורסל מהכיתה לירח, החומר שממנו עשוי הכדור לא נעלם (המסה זהה), אבל הכדור מרגיש קל הרבה יותר כי הירח מושך חלש יותר (המשקל קטן).`,
+        medium: `<strong>דגש לרמה בינונית:</strong> השתמשו במעבר המהיר על פני כדור הארץ: <bdi dir="ltr">W = m · 10</bdi> (למשל, גוף בעל מסה <bdi dir="ltr">6 kg</bdi> שוקל <bdi dir="ltr">60 N</bdi> על הארץ, אך רק <bdi dir="ltr">9.6 N</bdi> על הירח).`,
+        hard: `<strong>דגש לרמה מאתגרת:</strong> מאזני כפות (שני צדדים) ישוו מסות ויציגו אותה קריאה גם על הירח! לעומתם, מאזני קפיץ (דינמומטר) מודדים כוח משיכה — ולכן קריאתם תשתנה ביחס ישר ל-<bdi dir="ltr">g</bdi>.`
+      },
+      ch2: {
+        basic: `<strong>דגש לרמה בסיסית:</strong> נסו להזיז את סליידר המסה ולראות: בקו של כדור הארץ הגרף תלול יותר מהקו של הירח, כי על הארץ כל קילוגרם מושך חזק יותר.`,
+        medium: `<strong>דגש לרמה בינונית:</strong> שימו לב ששיפוע הישר בגרף <bdi dir="ltr">W(m)</bdi> שווה בדיוק לקבוע הכבידה <bdi dir="ltr">g</bdi>. על צדק השיפוע תלול פי 2.48 מכדור הארץ.`,
+        hard: `<strong>דגש לרמה מאתגרת:</strong> אם מודדים במעבדה על כוכב לא מוכר שמסה של <bdi dir="ltr">12 kg</bdi> שוקלת עליו <bdi dir="ltr">44.4 N</bdi>, השיפוע הוא <bdi dir="ltr">44.4 / 12 = 3.7 N/kg</bdi> — זהו מאדים.`
+      },
+      ch3: {
+        basic: `<strong>דגש לרמה בסיסית:</strong> אנרגיית הגובה גדלה כשמעלים גוף גבוה יותר או כשמשתמשים בגוף כבד יותר. בזמן הנפילה, עמודת אנרגיית הגובה יורדת ועמודת אנרגיית התנועה עולה במקביל.`,
+        medium: `<strong>דגש לרמה בינונית:</strong> חשבו לפי <bdi dir="ltr">E<sub>h</sub> = m · g · h</bdi>. גוף של <bdi dir="ltr">5 kg</bdi> בגובה <bdi dir="ltr">4 m</bdi> על כדור הארץ אוצר <bdi dir="ltr">5 · 10 · 4 = 200 J</bdi>.`,
+        hard: `<strong>דגש לרמה מאתגרת:</strong> שנו בסימולטור את מישור הייחוס מ-<bdi dir="ltr">0 m</bdi> לבמה של <bdi dir="ltr">5 m</bdi>: שימו לב שערך <bdi dir="ltr">E<sub>h</sub></bdi> תלוי בבחירת נקודת הייחוס, אך הפרש האנרגיה בין שתי נקודות נשאר זהה!`
+      },
+      ch4: {
+        basic: `<strong>דגש לרמה בסיסית:</strong> לפי סעיף 2 ו-4 במונחון, בניסוי טוב משנים בכל פעם רק <strong>גורם משפיע אחד</strong>, ואת כל השאר שומרים קבועים.`,
+        medium: `<strong>דגש לרמה בינונית:</strong> שימו לב להבדל שמוזכר בסעיף 5 ובסעיף 7: השערה תמיד מנומקת בידע מדעי, וחזרות (לפחות 3 מדידות וממוצע) מונעות תוצאות מקריות.`,
+        hard: `<strong>דגש לרמה מאתגרת:</strong> לפי סעיף 6 במונחון, ללא בקרה התוצאות אינן תקפות! בניסויים שבהם לא ניתן לבטל לחלוטין את הגורם (כמו מסה או טמפרטורה), הבקרה היא השוואה בין הטיפולים השונים.`
+      },
+      ch5: {
+        basic: `<strong>סיכום לרמה בסיסית:</strong> מסה = קילוגרם (קבוע). משקל = ניוטון (תלוי בכבידה). אנרגיית גובה = ג'ול (תלויה במסה ובגובה).`,
+        medium: `<strong>סיכום לרמה בינונית:</strong> קשרו את שתי הנוסחאות: <bdi dir="ltr">W = m · g</bdi>, ולכן <bdi dir="ltr">E<sub>h</sub> = W · h</bdi>. אם משקל הגוף הוא <bdi dir="ltr">40 N</bdi> והוא בגובה <bdi dir="ltr">3 m</bdi>, אנרגיית הגובה היא <bdi dir="ltr">120 J</bdi>.`,
+        hard: `<strong>סיכום לרמה מאתגרת:</strong> השלמת תמונה מדעית דורשת לא רק הצבה נכונה בנוסחאות אלא גם תכנון ניסוי תקף הכולל בידוד משתנים, בקרה השוואתית, 3 חזרות לפחות ומסקנה המבוססת על עיבוד נתונים.`
+      }
+    };
+
+    // Chapter check-yourself questions (3 difficulty tiers per chapter!)
+    const CHAPTER_QUIZZES = {
+      ch1: {
+        basic: {
+          prompt: `אסטרונאוט לקח אבן מהמעבדה והטיס אותה לירח. מה השתנה באבן?`,
+          options: [
+            `המסה של האבן קטנה, אבל משקלה נשאר זהה.`,
+            `המסה של האבן נשארה זהה, אבל משקלה קטן.`,
+            `גם המסה וגם המשקל של האבן נשארו זהים לגמרי.`,
+            `האבן איבדה את כל המסה שלה כי אין כבידה בירח.`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: המסה היא כמות החומר באבן ואינה משתנה כשטסים לירח; דווקא המשקל הוא שתלוי בכוח הכבידה המקומי.`,
+            ``,
+            `שגוי: המסה אכן נשארת זהה, אך המשקל נובע מכוח הכבידה של הירח שהוא חלש פי 6 מכדור הארץ, ולכן המשקל קטן.`,
+            `שגוי: על הירח יש כוח כבידה (כ-1.6 N/kg), והמסה (כמות החומר) אינה נעלמת בשום מקום.`
+          ],
+          rightFeedback: `נכון מאוד! כמות החומר (המסה) אינה תלויה במקום, בעוד המשקל הוא כוח המשיכה של הירח שהוא חלש בהרבה מזה של כדור הארץ. (מקור: עקרונות הפיזיקה — מסה ומשקל)`
+        },
+        medium: {
+          prompt: `מסתו של תיק ציוד היא <bdi dir="ltr">8 kg</bdi>. מה יהיו מסתו ומשקלו על פני כדור הארץ (<bdi dir="ltr">g = 10 N/kg</bdi>)?`,
+          options: [
+            `מסה <bdi dir="ltr">80 kg</bdi> ומשקל <bdi dir="ltr">8 N</bdi>.`,
+            `מסה <bdi dir="ltr">8 kg</bdi> ומשקל <bdi dir="ltr">80 N</bdi>.`,
+            `מסה <bdi dir="ltr">8 kg</bdi> ומשקל <bdi dir="ltr">0.8 N</bdi>.`,
+            `מסה <bdi dir="ltr">80 N</bdi> ומשקל <bdi dir="ltr">8 kg</bdi>.`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: הפכת בין הערכים של המסה והמשקל! המסה נשארת <bdi dir="ltr">8 kg</bdi>, והמשקל מחושב לפי <bdi dir="ltr">W = m · g = 8 · 10 = 80 N</bdi>.`,
+            ``,
+            `שגוי: חילקת ב-10 במקום לכפול! הנוסחה היא <bdi dir="ltr">W = m · g</bdi>, כלומר כופלים את המסה בקבוע הכבידה.`,
+            `שגוי: ערבבת בין היחידות — מסה נמדדת בקילוגרם (<bdi dir="ltr">kg</bdi>) ומשקל נמדד בניוטון (<bdi dir="ltr">N</bdi>).`
+          ],
+          rightFeedback: `מדויק! המסה היא <bdi dir="ltr">8 kg</bdi>, ולפי הנוסחה <bdi dir="ltr">W = m · g</bdi> המשקל הוא <bdi dir="ltr">8 · 10 = 80 N</bdi>. (מקור: עקרונות הפיזיקה — מסה ומשקל)`
+        },
+        hard: {
+          prompt: `חבילה נשקלה בדינמומטר על פני הירח (<bdi dir="ltr">g = 1.6 N/kg</bdi>) והראתה <bdi dir="ltr">48 N</bdi>. מה תהיה קריאת מאזני כפות של אותה חבילה על פני מאדים (<bdi dir="ltr">g = 3.7 N/kg</bdi>)?`,
+          options: [
+            `<bdi dir="ltr">111 kg</bdi>`,
+            `<bdi dir="ltr">30 kg</bdi>`,
+            `<bdi dir="ltr">48 kg</bdi>`,
+            `<bdi dir="ltr">18.5 kg</bdi>`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: <bdi dir="ltr">111 N</bdi> הוא המשקל של החבילה על מאדים (<bdi dir="ltr">30 · 3.7</bdi>), אך השאלה ביקשה את קריאת מאזני הכפות שמודדים <strong>מסה</strong> ב-<bdi dir="ltr">kg</bdi>!`,
+            ``,
+            `שגוי: <bdi dir="ltr">48 N</bdi> הוא המשקל על הירח, לא המסה! יש לחלץ תחילה את המסה: <bdi dir="ltr">m = W / g = 48 / 1.6 = 30 kg</bdi>.`,
+            `שגוי: חישבת יחס שגוי של הכבידות. מצא קודם את המסה (<bdi dir="ltr">48 / 1.6 = 30 kg</bdi>), והיא אינה משתנה על מאדים.`
+          ],
+          rightFeedback: `מצוין! מהמשקל על הירח מחלצים את המסה: <bdi dir="ltr">m = 48 / 1.6 = 30 kg</bdi>. מאזני כפות מודדים מסה, ולכן יראו <bdi dir="ltr">30 kg</bdi> גם על מאדים! (מקור: עקרונות הפיזיקה)`
+        }
+      },
+      ch2: {
+        basic: {
+          prompt: `במד-כוח תלו משקולת שמסתה <bdi dir="ltr">2 kg</bdi>, והמחוג הראה <bdi dir="ltr">20 N</bdi>. אם נחליף אותה למשקולת שמסתה <bdi dir="ltr">6 kg</bdi>, מה יראה מד-הכוח?`,
+          options: [
+            `<bdi dir="ltr">24 N</bdi> (כי הוספנו 4).`,
+            `<bdi dir="ltr">60 N</bdi> (כי המסה גדלה פי 3, ולכן גם המשקל גדל פי 3).`,
+            `<bdi dir="ltr">20 N</bdi> (כי מד-הכוח נשאר קבוע).`,
+            `<bdi dir="ltr">6 kg</bdi> (כי מד-הכוח מראה מסה).`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: הקשר בין מסה למשקל הוא יחס ישר (כפל), לא חיבור! אם המסה גדלה פי 3 (מ-2 ל-6), גם המשקל גדל פי 3.`,
+            ``,
+            `שגוי: מד-הכוח נמתח יותר ככל שהמסה התלויה עליו גדולה יותר.`,
+            `שגוי: מד-כוח מודד כוח משיכה ביחידות ניוטון (<bdi dir="ltr">N</bdi>), לא קילוגרם.`
+          ],
+          rightFeedback: `נכון! יחס ישר פירושו שהמסה הוכפלה פי 3 (<bdi dir="ltr">2 → 6</bdi>), ולכן גם המשקל הוכפל פי 3 (<bdi dir="ltr">20 N → 60 N</bdi>). (מקור: עקרונות הפיזיקה)`
+        },
+        medium: {
+          prompt: `התבונן בגרף במעבדה שלמעלה: מדוע הקו של צדק תלול יותר מהקו של כדור הארץ?`,
+          options: [
+            `כי על צדק לגופים יש יותר מסה לכל קילוגרם.`,
+            `כי עוצמת הכבידה (<bdi dir="ltr">g</bdi>) על צדק גדולה יותר, ולכן כל קילוגרם נמשך בכוח גדול יותר.`,
+            `כי על צדק אין כוח כבידה בכלל.`,
+            `כי המרחק של צדק מהשמש מקטין את המסה.`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: קילוגרם הוא תמיד קילוגרם — המסה אינה גדלה על צדק.`,
+            ``,
+            `שגוי: אילו לא היה כוח כבידה, הקו היה אופקי על 0 ניוטון.`,
+            `שגוי: המרחק מהשמש אינו משנה את מסת הגוף.`
+          ],
+          rightFeedback: `בול! שיפוע גרף המשקל כפונקציה של המסה הוא בדיוק <bdi dir="ltr">g</bdi> (<bdi dir="ltr">24.8 N/kg</bdi> בצדק לעומת <bdi dir="ltr">10 N/kg</bdi> בארץ). (מקור: עקרונות הפיזיקה)`
+        },
+        hard: {
+          prompt: `בניסוי נמדדו על גוף מסוים שני ערכים: <bdi dir="ltr">m = 25 kg</bdi> ו-<bdi dir="ltr">W = 92.5 N</bdi>. על איזה גרם שמיים מתוך הסימולטור נערכה המדידה?`,
+          options: [
+            `הירח (<bdi dir="ltr">g = 1.6 N/kg</bdi>)`,
+            `מאדים (<bdi dir="ltr">g = 3.7 N/kg</bdi>)`,
+            `כדור הארץ (<bdi dir="ltr">g = 10 N/kg</bdi>)`,
+            `צדק (<bdi dir="ltr">g = 24.8 N/kg</bdi>)`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: על הירח, משקלו של גוף של <bdi dir="ltr">25 kg</bdi> הוא <bdi dir="ltr">25 · 1.6 = 40 N</bdi>.`,
+            ``,
+            `שגוי: על כדור הארץ המשקל היה <bdi dir="ltr">25 · 10 = 250 N</bdi>.`,
+            `שגוי: על צדק המשקל היה <bdi dir="ltr">25 · 24.8 = 620 N</bdi>.`
+          ],
+          rightFeedback: `חישוב מדויק! <bdi dir="ltr">g = W / m = 92.5 / 25 = 3.7 N/kg</bdi>, המתאים לכבידה על פני מאדים. (מקור: עקרונות הפיזיקה)`
+        }
+      },
+      ch3: {
+        basic: {
+          prompt: `שני סלעים זהים לחלוטין נמצאים על צלע הר: סלע א׳ בגובה <bdi dir="ltr">5 m</bdi> וסלע ב׳ בגובה <bdi dir="ltr">15 m</bdi>. למי יש יותר אנרגיית גובה ביחס לקרקע?`,
+          options: [
+            `לסלע א׳, כי הוא קרוב יותר לקרקע.`,
+            `לסלע ב׳, כי הוא נמצא בגובה גדול יותר (פי 3).`,
+            `לשניהם בדיוק אותה אנרגיית גובה כי יש להם אותה מסה.`,
+            `לאף אחד מהם אין אנרגיה כי הם לא זזים.`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: ככל שמתרחקים כלפי מעלה ממישור הייחוס (הקרקע), אנרגיית הגובה דווקא גדלה.`,
+            ``,
+            `שגוי: אנרגיית הגובה תלויה גם במסה וגם בגובה! כאשר המסה שווה, הגבוה יותר אוצר יותר אנרגיה.`,
+            `שגוי: גוף שנמצא במנוחה בגובה אוצר אנרגיה פוטנציאלית (אנרגיית גובה) שיכולה להפוך לתנועה אם ישתחרר.`
+          ],
+          rightFeedback: `נכון! מכיוון שהמסות שוות והגובה של סלע ב׳ גדול פי 3, אנרגיית הגובה שלו גדולה פי 3. (מקור: אנרגיית גובה)`
+        },
+        medium: {
+          prompt: `כדור שמסתו <bdi dir="ltr">4 kg</bdi> הורם לגובה <bdi dir="ltr">5 m</bdi> מעל הקרקע (<bdi dir="ltr">g = 10 N/kg</bdi>). מהי אנרגיית הגובה שלו, וכמה אנרגיית תנועה תהיה לו רגע לפני הפגיעה בקרקע (ללא חיכוך)?`,
+          options: [
+            `<bdi dir="ltr">E<sub>h</sub> = 20 J</bdi>, ובתחתית <bdi dir="ltr">E<sub>k</sub> = 20 J</bdi>.`,
+            `<bdi dir="ltr">E<sub>h</sub> = 200 J</bdi>, ובתחתית <bdi dir="ltr">E<sub>k</sub> = 200 J</bdi>.`,
+            `<bdi dir="ltr">E<sub>h</sub> = 200 J</bdi>, ובתחתית <bdi dir="ltr">E<sub>k</sub> = 0 J</bdi>.`,
+            `<bdi dir="ltr">E<sub>h</sub> = 40 J</bdi>, ובתחתית <bdi dir="ltr">E<sub>k</sub> = 200 J</bdi>.`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: שכחת להכפיל ב-<bdi dir="ltr">g = 10 N/kg</bdi>! הכפלת רק מסה בגובה (<bdi dir="ltr">4 · 5 = 20</bdi>).`,
+            ``,
+            `שגוי: החישוב של <bdi dir="ltr">E<sub>h</sub> = 200 J</bdi> נכון, אבל בנפילה כל אנרגיית הגובה מומרת לאנרגיית תנועה ולכן בתחתית <bdi dir="ltr">E<sub>k</sub> = 200 J</bdi>.`,
+            `שגוי: <bdi dir="ltr">40 N</bdi> הוא משקל הכדור, וכדי למצוא אנרגיית גובה יש לכפול את המשקל בגובה: <bdi dir="ltr">40 · 5 = 200 J</bdi>.`
+          ],
+          rightFeedback: `מעולה! <bdi dir="ltr">E<sub>h</sub> = m · g · h = 4 · 10 · 5 = 200 J</bdi>, ובנפילה ללא חיכוך כל האנרגיה הזו מומרת לאנרגיית תנועה של <bdi dir="ltr">200 J</bdi>. (מקור: אנרגיית גובה ושימור אנרגיה)`
+        },
+        hard: {
+          prompt: `מנורה שמסתה <bdi dir="ltr">3 kg</bdi> תלויה בגובה <bdi dir="ltr">4 m</bdi> מעל הרצפה, ומעליו עומד שולחן בגובה <bdi dir="ltr">1 m</bdi>. מה אנרגיית הגובה של המנורה ביחס לפני השולחן (<bdi dir="ltr">g = 10 N/kg</bdi>)?`,
+          options: [
+            `<bdi dir="ltr">120 J</bdi>`,
+            `<bdi dir="ltr">90 J</bdi>`,
+            `<bdi dir="ltr">150 J</bdi>`,
+            `<bdi dir="ltr">30 J</bdi>`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: <bdi dir="ltr">120 J</bdi> היא אנרגיית הגובה ביחס לרצפה (<bdi dir="ltr">3 · 10 · 4</bdi>), אך השאלה ביקשה ביחס ל<strong>פני השולחן</strong>!`,
+            ``,
+            `שגוי: חיברת את גובה השולחן (<bdi dir="ltr">4 + 1 = 5 m</bdi>) במקום לחסר אותו. המנורה גבוהה מהשולחן רק ב-<bdi dir="ltr">3 m</bdi>.`,
+            `שגוי: חישבת לפי גובה של <bdi dir="ltr">1 m</bdi> (גובה השולחן מהרצפה), ולא לפי הפרש הגבהים בין המנורה לשולחן (<bdi dir="ltr">4 - 1 = 3 m</bdi>).`
+          ],
+          rightFeedback: `נהדר! גובה המנורה ביחס למשטח השולחן הוא <bdi dir="ltr">4 - 1 = 3 m</bdi>, ולכן <bdi dir="ltr">E<sub>h</sub> = 3 · 10 · 3 = 90 J</bdi>. (מקור: אנרגיית גובה ומישור ייחוס)`
+        }
+      },
+      ch4: {
+        basic: {
+          prompt: `תלמיד רוצה לבדוק אם המסה של כדור משפיעה על עומק השקע שהוא יוצר בחול. מה עליו לעשות לפי עקרון ״בידוד משתנים״?`,
+          options: [
+            `לשחרר כדור כבד מגובה <bdi dir="ltr">2 m</bdi> וכדור קל מגובה <bdi dir="ltr">1 m</bdi>.`,
+            `לשחרר את הכדורים בעלי המסות השונות מאותו גובה בדיוק ולאותו ארגז חול.`,
+            `לשנות בכל ניסוי גם את סוג החול וגם את גובה השחרור.`,
+            `למדוד רק פעם אחת כדי לא להתבלבל.`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: אם משנים גם את המסה וגם את הגובה, אי אפשר לדעת מה גרם לשינוי בעומק השקע.`,
+            ``,
+            `שגוי: סוג החול וגובה השחרור חייבים להישאר קבועים (גורמים קבועים).`,
+            `שגוי: לפי סעיף 7 במונחון, חשוב לבצע חזרות (לפחות 3 מדידות וממוצע) כדי למנוע שגיאות מדידה.`
+          ],
+          rightFeedback: `נכון! לפי סעיף 2 במונחון, כדי לבודד את המשתנה המשפיע (המסה), חייבים לשמור על גובה השחרור וסוג החול קבועים. (מקור: מונחון החקר המדעי, סעיף 2)`
+        },
+        medium: {
+          prompt: `מדוע חוקרת שביצעה ניסוי באנרגיית גובה חזרה על כל מדידה 3 פעמים וחישבה ממוצע?`,
+          options: [
+            `כדי לשנות את הגורם המשפיע בכל מדידה.`,
+            `כדי למנוע שגיאות מדידה והפרעות לא צפויות ולהגביר את מהימנות התוצאות.`,
+            `כדי להחליף את קבוצת הביקורת בממוצע.`,
+            `כדי להפוך השערה לניחוש.`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: חזרות מתבצעות באותם תנאים בדיוק (אותו ערך של הגורם המשפיע), לא עם שינוי הגורם.`,
+            ``,
+            `שגוי: חזרות ובקרה הם שני כלים נפרדים והכרחיים — חזרות אינן מחליפות את קבוצת הביקורת.`,
+            `שגוי: השערה היא תשובה משוערת מבוססת ידע מדעי, לא ניחוש.`
+          ],
+          rightFeedback: `בדיוק לפי סעיף 7 במונחון: חזרות מונעות שגיאות מדידה והפרעות לא צפויות, ומוודאות שהתוצאות אינן מקריות! (מקור: מונחון החקר המדעי, סעיף 7)`
+        },
+        hard: {
+          prompt: `בניסוי שבדק את השפעת גובה השחרור (<bdi dir="ltr">20, 40, 60 cm</bdi>) על מהירות הכדור בתחתית המדרון, לא ניתן ״לבטל״ את הגובה לחלוטין. כיצד תתבצע הבקרה לפי המונחון?`,
+          options: [
+            `אין אפשרות לבקרה בניסוי כזה ולכן התוצאות לא תקפות.`,
+            `הבקרה תהיה השוואה בין הטיפולים השונים של הגובה (תוך שמירה על שאר התנאים זהים).`,
+            `הבקרה היא החלפת הכדור לקובייה בחצי מהניסויים.`,
+            `הבקרה היא כתיבת מסקנה לפני איסוף התוצאות.`
+          ],
+          correct: 1,
+          wrongFeedback: [
+            `שגוי: כפי שמופיע בדוגמה שבסעיף 6 במונחון (לגבי טמפרטורת המים), כאשר לא ניתן לבטל את הגורם המשפיע, מבצעים בקרה כהשוואה בין הטיפולים השונים.`,
+            ``,
+            `שגוי: החלפת צורת הגוף שוברת את בידוד המשתנים ומוסיפה משתנה מתערב.`,
+            `שגוי: לפי סעיף 9, מסקנה מתבססת רק על התוצאות שהתקבלו לאחר עיבוד הנתונים.`
+          ],
+          rightFeedback: `מצוין! זהו יישום מדויק של סעיף 6 במונחון: כשלא ניתן לבטל את הגורם המשפיע, ההשוואה בין הטיפולים השונים משמשת כבקרה! (מקור: מונחון החקר המדעי, סעיף 6)`
+        }
+      }
+    };
+
+    const EXPERIMENT_SCENARIOS = {
+      sand: {
+        hypothesis: `ככל שגובה השחרור של המשקולת גדול יותר, עומק השקע בחול יהיה גדול יותר, כי אנרגיית הגובה המומרת בעת הפגיעה גדולה יותר (סעיף 5: השערה מנומקת).`,
+        items: [
+          { text: `גובה השחרור של המשקולת (20, 40, 60 ס״מ)`, answer: `independent`, explain: `זהו הגורם שהחוקר משנה באופן מכוון — הטיפולים השונים (סעיף 4).` },
+          { text: `עומק השקע שנוצר בארגז החול`, answer: `dependent`, explain: `זהו הגורם שאותו מודדים ואוספים עליו נתונים (סעיף 4).` },
+          { text: `מסת המשקולת, סוג החול וגודל המשקולת`, answer: `constant`, explain: `נשמרים זהים בכל המדידות כדי לבודד את המשתנה (סעיפים 2–3).` },
+          { text: `השוואה בין 3 הגבהים ומדידה של 3 פעמים בכל גובה`, answer: `control`, explain: `בקרה השוואתית וחזרות המגבירות מהימנות ומונעות תוצאות מקריות (סעיפים 6–7).` }
+        ]
+      },
+      spring: {
+        hypothesis: `ככל שמסת המשקולת גדולה יותר, משקלה גדול יותר ולכן התארכות הקפיץ במד-הכוח תגדל ביחס ישר (סעיף 5: השערה מנומקת).`,
+        items: [
+          { text: `מסת המשקולות התלויות (100, 200, 300 גרם)`, answer: `independent`, explain: `הגורם המשפיע שהחוקר משנה במכוון (סעיף 4).` },
+          { text: `אורך התארכות הקפיץ בסנטימטרים`, answer: `dependent`, explain: `הגורם המושפע הנמדד והנרשם בטבלת התוצאות (סעיפים 4, 8).` },
+          { text: `סוג הקפיץ, כוכב הלכת (כדור הארץ) וטמפרטורת החדר`, answer: `constant`, explain: `גורמים קבועים שמונעים השפעות צדדיות על גמישות הקפיץ (סעיפים 2–3).` },
+          { text: `מדידת אורך הקפיץ ללא משקולת (0 גרם) ו-3 חזרות לכל מסה`, answer: `control`, explain: `קבוצת ביקורת ללא הגורם המשפיע + חזרות למניעת שגיאת מדידה (סעיפים 6–7).` }
+        ]
+      }
+    };
+
+    const FLASHCARDS_DATA = [
+      {
+        id: `fc1`,
+        term: `מסה (m)`,
+        tag: `מושג יסוד · פרק 1`,
+        def: `כמות החומר שממנה מורכב הגוף. נמדדת בקילוגרם (<bdi dir="ltr">kg</bdi>) או גרם (<bdi dir="ltr">g</bdi>) באמצעות מאזניים, ואינה משתנה בשום מקום ביקום.`,
+        source: `עקרונות הפיזיקה — מסה ומשקל (נושא המחברת)`
+      },
+      {
+        id: `fc2`,
+        term: `משקל (W)`,
+        tag: `כוח · פרק 1`,
+        def: `כוח הכבידה שגרם שמיים מפעיל על גוף. נמדד בניוטון (<bdi dir="ltr">N</bdi>) באמצעות מד-כוח (דינמומטר), ומשתנה לפי עוצמת הכבידה (<bdi dir="ltr">W = m · g</bdi>).`,
+        source: `עקרונות הפיזיקה — מסה ומשקל (נושא המחברת)`
+      },
+      {
+        id: `fc3`,
+        term: `קבוע הכבידה (g)`,
+        tag: `כבידה · פרק 2`,
+        def: `עוצמת כוח המשיכה לכל קילוגרם מסה. על כדור הארץ <bdi dir="ltr">g ≈ 10 N/kg</bdi>, על הירח <bdi dir="ltr">1.6 N/kg</bdi>, ועל מאדים <bdi dir="ltr">3.7 N/kg</bdi>.`,
+        source: `עקרונות הפיזיקה — השוואה בין כוכבי לכת`
+      },
+      {
+        id: `fc4`,
+        term: `מאזניים מול מד-כוח`,
+        tag: `מדידה · פרק 2`,
+        def: `מאזני כפות משווים מסות ולכן מראים תוצאה קבועה בכל כוכב. מד-כוח (דינמומטר) מודד מתיחת קפיץ תחת כוח המשיכה ולכן קריאתו משתנה לפי <bdi dir="ltr">g</bdi>.`,
+        source: `עקרונות הפיזיקה — מכשירי מדידה`
+      },
+      {
+        id: `fc5`,
+        term: `אנרגיית גובה (Eh)`,
+        tag: `אנרגיה · פרק 3`,
+        def: `אנרגיה פוטנציאלית כובדית האצורה בגוף בשל גובהו מעל מישור ייחוס: <bdi dir="ltr">E<sub>h</sub> = m · g · h = W · h</bdi>. נמדדת בג'ול (<bdi dir="ltr">J</bdi>).`,
+        source: `עקרונות הפיזיקה — אנרגיית גובה (נושא המחברת)`
+      },
+      {
+        id: `fc6`,
+        term: `המרת אנרגיית גובה`,
+        tag: `שימור · פרק 3`,
+        def: `בנפילה חופשית (בהזנחת חיכוך), אנרגיית הגובה פוחתת והופכת במלואה לאנרגיית תנועה (<bdi dir="ltr">E<sub>k</sub></bdi>), כך שסך האנרגיה נשמר קבוע.`,
+        source: `עקרונות הפיזיקה — המרה ושימור אנרגיה`
+      },
+      {
+        id: `fc7`,
+        term: `בידוד משתנים, משפיע ומושפע`,
+        tag: `חקר · פרק 4`,
+        def: `<strong>משפיע (בלתי תלוי):</strong> החוקר משנה במכוון (״טיפולים״). <strong>מושפע (תלוי):</strong> נמדד. <strong>בידוד משתנים:</strong> שמירת כל שאר הגורמים קבועים כדי לדעת שרק הגורם המשפיע גרם לשינוי.`,
+        source: `מונחון לתהליך החקר המדעי (המחברת), סעיפים 2–4`
+      },
+      {
+        id: `fc8`,
+        term: `בקרה, קבוצת ביקורת וחזרות`,
+        tag: `מהימנות ותקפות · פרק 4`,
+        def: `<strong>בקרה:</strong> מוכיחה שהשינוי נובע מהגורם המשפיע בלבד (ללא בקרה התוצאות אינן תקפות!). <strong>חזרות:</strong> חזרה על מדידה/פרטים/ניסוי וחישוב ממוצע למניעת תוצאה מקרית.`,
+        source: `מונחון לתהליך החקר המדעי (המחברת), סעיפים 6–7`
+      }
+    ];
+
+    // Comprehensive Final Exam Bank (6 questions per difficulty = 18 total, every option explained!)
+    const FINAL_EXAM_BANK = {
+      basic: [
+        {
+          prompt: `1. באיזו יחידה מודדים מסה, ובאיזו יחידה מודדים משקל בפיזיקה?`,
+          options: [
+            `מסה בקילוגרם (<bdi dir="ltr">kg</bdi>), משקל בניוטון (<bdi dir="ltr">N</bdi>).`,
+            `מסה בניוטון (<bdi dir="ltr">N</bdi>), משקל בקילוגרם (<bdi dir="ltr">kg</bdi>).`,
+            `שניהם נמדדים תמיד בג'ול (<bdi dir="ltr">J</bdi>).`,
+            `שניהם נמדדים בקילוגרם (<bdi dir="ltr">kg</bdi>).`
+          ],
+          correct: 0,
+          source: `עקרונות הפיזיקה — מסה ומשקל (פרק 1)`,
+          chapterRef: `פרק 1`,
+          explainAll: [
+            `נכון: מסה מייצגת כמות חומר (<bdi dir="ltr">kg</bdi>), ומשקל הוא כוח כבידה (<bdi dir="ltr">N</bdi>).`,
+            `שגוי: היחידות הפוכות — ניוטון היא יחידה של כוח (משקל), לא של מסה.`,
+            `שגוי: ג'ול (<bdi dir="ltr">J</bdi>) הוא יחידת אנרגיה (כמו אנרגיית גובה), לא מסה או משקל.`,
+            `שגוי: רק בשפת היומיום מערבבים; בפיזיקה משקל נמדד בניוטון.`
+          ]
+        },
+        {
+          prompt: `2. אילו יילקח ספר ממדף בכיתה לתחנת החלל (שם המשקל כמעט אפסי), מה יקרה למסת הספר?`,
+          options: [
+            `תהפוך לאפס.`,
+            `תישאר בדיוק אותו הדבר.`,
+            `תגדל מאוד בגלל הריחוף.`,
+            `תקטן בחצי.`
+          ],
+          correct: 1,
+          source: `עקרונות הפיזיקה — קביעות המסה (פרק 1)`,
+          chapterRef: `פרק 1`,
+          explainAll: [
+            `שגוי: המשקל הוא שכמעט מתאפס בריחוף, לא כמות החומר בספר.`,
+            `נכון: כמות החומר (המסה) אינה תלויה בכבידה ולכן נשארת קבועה.`,
+            `שגוי: ריחוף אינו מוסיף חומר לספר.`,
+            `שגוי: המסה אינה קטנה כשמתרחקים מכדור הארץ.`
+          ]
+        },
+        {
+          prompt: `3. על פני כדור הארץ (<bdi dir="ltr">g = 10 N/kg</bdi>), מהו משקלו של כלב שמסתו <bdi dir="ltr">15 kg</bdi>?`,
+          options: [
+            `<bdi dir="ltr">1.5 N</bdi>`,
+            `<bdi dir="ltr">25 N</bdi>`,
+            `<bdi dir="ltr">150 N</bdi>`,
+            `<bdi dir="ltr">15 N</bdi>`
+          ],
+          correct: 2,
+          source: `נוסחת המשקל W = m · g (פרק 2)`,
+          chapterRef: `פרק 2`,
+          explainAll: [
+            `שגוי: חילקת ב-10 במקום לכפול.`,
+            `שגוי: חיברת <bdi dir="ltr">15 + 10 = 25</bdi> במקום לכפול לפי <bdi dir="ltr">W = m · g</bdi>.`,
+            `נכון: <bdi dir="ltr">W = 15 kg · 10 N/kg = 150 N</bdi>.`,
+            `שגוי: יש לכפול בקבוע הכבידה (<bdi dir="ltr">10</bdi>), המשקל אינו שווה למספר המסה.`
+          ]
+        },
+        {
+          prompt: `4. באיזה מהמצבים הבאים יש לגוף את אנרגיית הגובה הגדולה ביותר?`,
+          options: [
+            `אבן של <bdi dir="ltr">1 kg</bdi> על הרצפה.`,
+            `אבן של <bdi dir="ltr">1 kg</bdi> בגובה <bdi dir="ltr">2 m</bdi>.`,
+            `אבן של <bdi dir="ltr">3 kg</bdi> בגובה <bdi dir="ltr">2 m</bdi>.`,
+            `אבן של <bdi dir="ltr">3 kg</bdi> על הרצפה.`
+          ],
+          correct: 2,
+          source: `גורמים המשפיעים על אנרגיית גובה (פרק 3)`,
+          chapterRef: `פרק 3`,
+          explainAll: [
+            `שגוי: בגובה <bdi dir="ltr">0 m</bdi> מעל הרצפה אנרגיית הגובה היא <bdi dir="ltr">0 J</bdi>.`,
+            `שגוי: יש לה אנרגיה (<bdi dir="ltr">20 J</bdi>), אך לאבן בעלת מסה גדולה פי 3 באותו גובה יש פי 3 אנרגיה.`,
+            `נכון: לאבן הזו גם מסה גדולה יותר וגם גובה חיובי (<bdi dir="ltr">3 · 10 · 2 = 60 J</bdi>).`,
+            `שגוי: למרות המסה הגדולה, הגובה מעל הרצפה הוא אפס ולכן אנרגיית הגובה היא <bdi dir="ltr">0 J</bdi>.`
+          ]
+        },
+        {
+          prompt: `5. כשמשחררים כדור מגובה <bdi dir="ltr">10 m</bdi> והוא נופל מטה, איזה שינוי אנרגיה מתרחש בדרך למטה?`,
+          options: [
+            `אנרגיית גובה גדלה ואנרגיית תנועה קטנה.`,
+            `אנרגיית גובה הופכת לאנרגיית תנועה.`,
+            `אנרגיית הגובה נעלמת בלי להפוך לכלום.`,
+            `אין שינוי באנרגיות במהלך הנפילה.`
+          ],
+          correct: 1,
+          source: `המרת אנרגיית גובה (פרק 3)`,
+          chapterRef: `פרק 3`,
+          explainAll: [
+            `שגוי: הגובה יורד בזמן הנפילה, ולכן אנרגיית הגובה יורדת ולא גדלה.`,
+            `נכון: ככל שהכדור יורד ומאיץ, אנרגיית הגובה שלו מומרת לאנרגיית תנועה.`,
+            `שגוי: אנרגיה אינה נעלמת — היא מומרת מסוג לסוג.`,
+            `שגוי: גם הגובה וגם המהירות משתנים במהלך הנפילה.`
+          ]
+        },
+        {
+          prompt: `6. לפי ״מונחון החקר המדעי״, מהו ״הגורם המשפיע״ בניסוי שבו משנים את גובה השחרור ומודדים את מהירות הפגיעה?`,
+          options: [
+            `מהירות הפגיעה של הכדור.`,
+            `גובה השחרור שהחוקר משנה במכוון.`,
+            `מסת הכדור שנשארת זהה כל הזמן.`,
+            `טבלת התוצאות של הניסוי.`
+          ],
+          correct: 1,
+          source: `מונחון לתהליך החקר המדעי (המחברת), סעיף 4`,
+          chapterRef: `פרק 4`,
+          explainAll: [
+            `שגוי: מהירות הפגיעה היא הגורם הנמדד (הגורם המושפע / המשתנה התלוי).`,
+            `נכון: הגורם המשפיע (משתנה בלתי תלוי) הוא הגורם שהחוקר משנה במכוון (הטיפולים).`,
+            `שגוי: מסת הכדור כאן היא גורם קבוע (לצורך בידוד משתנים).`,
+            `שגוי: הטבלה היא אמצעי להצגת תוצאות החקר (סעיף 8), לא משתנה במערכת.`
+          ]
+        }
+      ],
+      medium: [
+        {
+          prompt: `1. משקלו של גוף על הירח (<bdi dir="ltr">g = 1.6 N/kg</bdi>) הוא <bdi dir="ltr">16 N</bdi>. מה תהיה מסתו של אותו גוף על כדור הארץ?`,
+          options: [
+            `<bdi dir="ltr">16 kg</bdi>`,
+            `<bdi dir="ltr">10 kg</bdi>`,
+            `<bdi dir="ltr">100 kg</bdi>`,
+            `<bdi dir="ltr">25.6 kg</bdi>`
+          ],
+          correct: 1,
+          source: `נוסחת המשקל וקביעות המסה (פרקים 1–2)`,
+          chapterRef: `פרק 1`,
+          explainAll: [
+            `שגוי: <bdi dir="ltr">16 N</bdi> הוא המשקל על הירח; צריך לחלק ב-<bdi dir="ltr">1.6</bdi> כדי למצוא את המסה.`,
+            `נכון: <bdi dir="ltr">m = W / g = 16 / 1.6 = 10 kg</bdi>, והמסה נשארת זהה גם על כדור הארץ.`,
+            `שגוי: <bdi dir="ltr">100 N</bdi> הוא משקל הגוף על כדור הארץ, לא מסתו בק״ג.`,
+            `שגוי: הכפלת <bdi dir="ltr">16 · 1.6</bdi> במקום לחלק.`
+          ]
+        },
+        {
+          prompt: `2. בגרף המתאר משקל (<bdi dir="ltr">N</bdi>) כתלות במסה (<bdi dir="ltr">kg</bdi>), הנקודה <bdi dir="ltr">(5, 18.5)</bdi> מופיעה על קו ישר שעובר בראשית הצירים. מהי עוצמת הכבידה <bdi dir="ltr">g</bdi> באותו מקום?`,
+          options: [
+            `<bdi dir="ltr">10 N/kg</bdi>`,
+            `<bdi dir="ltr">3.7 N/kg</bdi>`,
+            `<bdi dir="ltr">92.5 N/kg</bdi>`,
+            `<bdi dir="ltr">0.27 N/kg</bdi>`
+          ],
+          correct: 1,
+          source: `שיפוע גרף W(m) (פרק 2)`,
+          chapterRef: `פרק 2`,
+          explainAll: [
+            `שגוי: עבור <bdi dir="ltr">g = 10</bdi>, משקל של <bdi dir="ltr">5 kg</bdi> היה <bdi dir="ltr">50 N</bdi>, לא <bdi dir="ltr">18.5 N</bdi>.`,
+            `נכון: שיפוע הגרף הוא <bdi dir="ltr">g = W / m = 18.5 / 5 = 3.7 N/kg</bdi> (מאדים).`,
+            `שגוי: הכפלת <bdi dir="ltr">18.5 · 5</bdi> במקום לחלק.`,
+            `שגוי: חישבת <bdi dir="ltr">5 / 18.5</bdi> (מסה חלקי משקל) במקום משקל חלקי מסה.`
+          ]
+        },
+        {
+          prompt: `3. מנוף מרים מטען במשקל <bdi dir="ltr">400 N</bdi> לגובה <bdi dir="ltr">6 m</bdi> מעל פני הקרקע. כמה אנרגיית גובה נצברה במטען?`,
+          options: [
+            `<bdi dir="ltr">24,000 J</bdi>`,
+            `<bdi dir="ltr">2,400 J</bdi>`,
+            `<bdi dir="ltr">66.7 J</bdi>`,
+            `<bdi dir="ltr">406 J</bdi>`
+          ],
+          correct: 1,
+          source: `הקשר E_h = W · h (פרק 3)`,
+          chapterRef: `פרק 3`,
+          explainAll: [
+            `שגוי: הכפלת ב-10 פעם מיותרת! הערך <bdi dir="ltr">400 N</bdi> הוא כבר המשקל (<bdi dir="ltr">W = m · g</bdi>), ולא המסה.`,
+            `נכון: כיוון שנתון המשקל <bdi dir="ltr">W = 400 N</bdi>, מציבים ישירות <bdi dir="ltr">E<sub>h</sub> = W · h = 400 · 6 = 2,400 J</bdi>.`,
+            `שגוי: חילקת משקל בגובה במקום לכפול.`,
+            `שגוי: חיברת משקל לגובה במקום לכפול.`
+          ]
+        },
+        {
+          prompt: `4. תיבה א׳ (<bdi dir="ltr">m = 2 kg, h = 6 m</bdi>) ותיבה ב׳ (<bdi dir="ltr">m = 4 kg, h = 3 m</bdi>) מוחזקות על כדור הארץ. מה נכון לגבי אנרגיית הגובה שלהן?`,
+          options: [
+            `לתיבה ב׳ יש פי 2 יותר אנרגיית גובה כי היא כבדה יותר.`,
+            `לתיבה א׳ יש פי 2 יותר אנרגיית גובה כי היא גבוהה יותר.`,
+            `לשתיהן בדיוק אותה אנרגיית גובה (<bdi dir="ltr">120 J</bdi>).`,
+            `אי אפשר לדעת בלי למדוד במאזניים.`
+          ],
+          correct: 2,
+          source: `תלות אנרגיית גובה במסה ובגובה (פרק 3)`,
+          chapterRef: `פרק 3`,
+          explainAll: [
+            `שגוי: המסה של ב׳ כפולה, אך גובהה קטן פי 2 — הגורמים מתקזזים.`,
+            `שגוי: הגובה של א׳ כפול, אך מסתה קטנה פי 2 — הגורמים מתקזזים.`,
+            `נכון: לתיבה א׳ <bdi dir="ltr">2 · 10 · 6 = 120 J</bdi> ולתיבה ב׳ <bdi dir="ltr">4 · 10 · 3 = 120 J</bdi>.`,
+            `שגוי: המסות כבר נתונות בשאלה (<bdi dir="ltr">2 kg</bdi> ו-<bdi dir="ltr">4 kg</bdi>).`
+          ]
+        },
+        {
+          prompt: `5. לפי ״מונחון החקר המדעי״, מה מבדיל בין ״השערת חקר״ לבין ״ניחוש״?`,
+          options: [
+            `השערת חקר נבנית על בסיס הידע המדעי של החוקר ומנמקת את הקשר המצופה.`,
+            `השערת חקר תמיד נכתבת אחרי איסוף התוצאות.`,
+            `בניחוש מבצעים חזרות ובהשערה לא.`,
+            `אין שום הבדל, אלו מילים נרדפות.`
+          ],
+          correct: 0,
+          source: `מונחון לתהליך החקר המדעי (המחברת), סעיף 5`,
+          chapterRef: `פרק 4`,
+          explainAll: [
+            `נכון: בסעיף 5 במונחון מודגש שהשערה מנומקת נבנית על בסיס ידע מדעי, ובניסוי בודקים אם לאשש או להפריך אותה.`,
+            `שגוי: השערת החקר נכתבת לפני ביצוע הניסוי; המסקנה נכתבת אחרי עיבוד התוצאות.`,
+            `שגוי: חזרות שייכות לביצוע המדידות והניסוי (סעיף 7), לא להבחנה מול ניחוש.`,
+            `שגוי: סעיף 5 במונחון מבדיל במפורש: ״ההשערה, בניגוד לניחוש, נבנית על בסיס הידע המדעי״.`
+          ]
+        },
+        {
+          prompt: `6. מדוע נדרשת ״קבוצת ביקורת״ במערך הניסוי לפי המונחון?`,
+          options: [
+            `כדי שיהיה את מי לצלם לתוצאות החקר.`,
+            `כדי להוכיח שהשינוי בגורם המושפע מקורו רק בשינוי בגורם המשפיע ולא בגורם אחר.`,
+            `כדי להוסיף עוד גורמים משפיעים בו-זמנית.`,
+            `כדי לחסוך בחזרות.`
+          ],
+          correct: 1,
+          source: `מונחון לתהליך החקר המדעי (המחברת), סעיף 6`,
+          chapterRef: `פרק 4`,
+          explainAll: [
+            `שגוי: תצלומים הם צורת הצגה של תוצאות (סעיף 8), לא מטרת הבקרה.`,
+            `נכון: ללא בקרה תוצאות המחקר לא יהיו תקפות — היא מוכיחה שהגורם המשפיע הוא מקור השינוי.`,
+            `שגוי: הוספת גורמים משפיעים יחד פוגעת בבידוד המשתנים.`,
+            `שגוי: בקרה בודקת תקפות מול גורם אחר, ואילו חזרות מונעות שגיאות מדידה והפרעות מקריות.`
+          ]
+        }
+      ],
+      hard: [
+        {
+          prompt: `1. אסטרונאוט עומד על כוכב לכת לא מוכר ומפיל פטיש שמסתו <bdi dir="ltr">2 kg</bdi> מגובה <bdi dir="ltr">5 m</bdi>. הפטיש מגיע לקרקע עם אנרגיית תנועה של <bdi dir="ltr">37 J</bdi> (ללא חיכוך). מהו משקל הפטיש על כוכב זה?`,
+          options: [
+            `<bdi dir="ltr">3.7 N</bdi>`,
+            `<bdi dir="ltr">7.4 N</bdi>`,
+            `<bdi dir="ltr">18.5 N</bdi>`,
+            `<bdi dir="ltr">20 N</bdi>`
+          ],
+          correct: 1,
+          source: `שימור אנרגיה והקשר E_h = W · h (פרקים 2–3)`,
+          chapterRef: `פרק 3`,
+          explainAll: [
+            `שגוי: <bdi dir="ltr">3.7 N/kg</bdi> הוא ערך ה-<bdi dir="ltr">g</bdi> של הכוכב (מאדים), אך משקל הפטיש של <bdi dir="ltr">2 kg</bdi> הוא כפול.`,
+            `נכון: אנרגיית הגובה ההתחלתית הייתה <bdi dir="ltr">37 J</bdi>. לפי <bdi dir="ltr">E<sub>h</sub> = W · h</bdi>, מקבלים <bdi dir="ltr">W = 37 / 5 = 7.4 N</bdi>.`,
+            `שגוי: חילקת <bdi dir="ltr">37 / 2</bdi> (באנרגיה חלקי מסה) במקום באנרגיה חלקי גובה (<bdi dir="ltr">5 m</bdi>).`,
+            `שגוי: <bdi dir="ltr">20 N</bdi> הוא משקל הפטיש על כדור הארץ, לא על הכוכב הנתון.`
+          ]
+        },
+        {
+          prompt: `2. טיל מדמה נשיאה של לוויין: אם נגדיל את מסת המטען פי 2, ונעביר את הניסוי מכדור הארץ (<bdi dir="ltr">g = 10</bdi>) לצדק (<bdi dir="ltr">g = 25</bdi> בקירוב) לאותו גובה בדיוק, פי כמה תגדל אנרגיית הגובה?`,
+          options: [
+            `פי 2`,
+            `פי 2.5`,
+            `פי 5`,
+            `פי 4.5`
+          ],
+          correct: 2,
+          source: `תלות מולטי-פקטוריאלית ב-E_h = m · g · h (פרק 3)`,
+          chapterRef: `פרק 3`,
+          explainAll: [
+            `שגוי: זהו השינוי רק ממסת המטען, בלי להתחשב בגדילת הכבידה פי 2.5.`,
+            `שגוי: זהו השינוי רק מהמעבר לצדק, בלי להתחשב בהכפלת המסה.`,
+            `נכון: המסה גדלה פי 2 והכבידה גדלה פי 2.5, ולכן <bdi dir="ltr">2 · 2.5 = 5</bdi> — אנרגיית הגובה גדלה פי 5.`,
+            `שגוי: חיברת <bdi dir="ltr">2 + 2.5</bdi> במקום לכפול את גורמי היחס בנוסחה <bdi dir="ltr">m · g · h</bdi>.`
+          ]
+        },
+        {
+          prompt: `3. גוף שמסתו <bdi dir="ltr">4 kg</bdi> מונח על ארון בגובה <bdi dir="ltr">3 m</bdi> מהרצפה. אילו ירצה מהנדס שאנרגיית הגובה של הגוף ביחס למשטח ייחוס חדש תהיה <bdi dir="ltr">-40 J</bdi>, היכן עליו להגדיר את מישור הייחוס (<bdi dir="ltr">h = 0</bdi>)?`,
+          options: [
+            `בגובה <bdi dir="ltr">2 m</bdi> מהרצפה.`,
+            `בגובה <bdi dir="ltr">4 m</bdi> מהרצפה (מטר אחד מעל הגוף).`,
+            `בגובה <bdi dir="ltr">1 m</bdi> מהרצפה.`,
+            `אנרגיית גובה לעולם אינה יכולה להיות שלילית.`
+          ],
+          correct: 1,
+          source: `נקודת ייחוס באנרגיית גובה (פרקים 3, 5)`,
+          chapterRef: `פרק 5`,
+          explainAll: [
+            `שגוי: ביחס לגובה <bdi dir="ltr">2 m</bdi>, הגוף נמצא בגובה <bdi dir="ltr">+1 m</bdi> ולכן <bdi dir="ltr">E<sub>h</sub> = +40 J</bdi>.`,
+            `נכון: אם מישור הייחוס בגובה <bdi dir="ltr">4 m</bdi>, הגוף נמצא בגובה <bdi dir="ltr">h = 3 - 4 = -1 m</bdi>, ולכן <bdi dir="ltr">4 · 10 · (-1) = -40 J</bdi>.`,
+            `שגוי: ביחס לגובה <bdi dir="ltr">1 m</bdi>, הגובה יחסי הוא <bdi dir="ltr">+2 m</bdi> (<bdi dir="ltr">+80 J</bdi>).`,
+            `שגוי: אנרגיית גובה היא יחסית למישור ייחוס שרירותי ויכולה להיות שלילית מתחת למישור הייחוס.`
+          ]
+        },
+        {
+          prompt: `4. מד-כוח כויל על פני כדור הארץ (<bdi dir="ltr">g = 10</bdi>) כך ששנתותיו מציגות קילוגרמים במקום ניוטון. כשהאסטרונאוטים השתמשו בו על הירח (<bdi dir="ltr">g = 1.6</bdi>) לשקול תיק שמסתו האמיתית <bdi dir="ltr">10 kg</bdi>, מה תראה השנתה המזויפת?`,
+          options: [
+            `<bdi dir="ltr">10 kg</bdi>`,
+            `<bdi dir="ltr">1.6 kg</bdi>`,
+            `<bdi dir="ltr">16 kg</bdi>`,
+            `<bdi dir="ltr">62.5 kg</bdi>`
+          ],
+          correct: 1,
+          source: `עקרון פעולת הדינמומטר (פרק 2)`,
+          chapterRef: `פרק 2`,
+          explainAll: [
+            `שגוי: רק מאזני כפות היו מראים <bdi dir="ltr">10 kg</bdi> על הירח. מד-כוח מרגיש רק את כוח המתיחה (<bdi dir="ltr">16 N</bdi>).`,
+            `נכון: על הירח התיק מושך בכוח של <bdi dir="ltr">10 · 1.6 = 16 N</bdi>. סקאלה שכוילה לארץ מחלקת כל כוח ב-10, ולכן תציג <bdi dir="ltr">16 / 10 = 1.6 kg</bdi>!`,
+            `שגוי: <bdi dir="ltr">16 N</bdi> הוא הכוח האמיתי בניוטון, אך הסקאלה של הארץ מציגה <bdi dir="ltr">N / 10</bdi>.`,
+            `שגוי: חילקת <bdi dir="ltr">100 / 1.6</bdi> במקום לכפול ב-<bdi dir="ltr">1.6</bdi> ולתרגם לסקאלת הארץ.`
+          ]
+        },
+        {
+          prompt: `5. חוקרת מדדה בניסוי נפילת כדורים לעומק חול 3 פעמים בכל גובה. במעבר לנתונים גילתה שבטיפול של <bdi dir="ltr">60 cm</bdi> התקבלו התוצאות: <bdi dir="ltr">3.1 cm, 3.2 cm, 6.8 cm</bdi>. מה נכון לעשות לפי סעיף 7 במונחון החקר המדעי?`,
+          options: [
+            `להסתפק בממוצע של שתי החזרות הראשונות ולשנות את שאלת החקר.`,
+            `בגלל השונות הגבוהה בתוצאות, לבצע מדידה/ניסוי נוסף בתנאים זהים ולבחון מהימנות (חזרה שלישית לניסוי).`,
+            `להפוך את המסה לגורם קבוע במקום הגובה.`,
+            `להשליך את הניסוי כי הופרכה ההשערה.`
+          ],
+          correct: 1,
+          source: `מונחון לתהליך החקר המדעי (המחברת), סעיף 7ג׳`,
+          chapterRef: `פרק 4`,
+          explainAll: [
+            `שגוי: התעלמות שרירותית מתוצאה חריגה בלי לבדוק חזרה נוספת פוגעת במהימנות, ואין משנים שאלת חקר בדיעבד.`,
+            `נכון: סעיף 7ג׳ מציין במפורש: אם יש שונות בין התוצאות, מבצעים שוב בתנאים זהים כדי לברר אם הייתה הפרעה מקרית ולהבטיח מהימנות.`,
+            `שגוי: המסה כבר צריכה להיות גורם קבוע אם הגובה הוא הגורם המשפיע.`,
+            `שגוי: מדידה חריגה אחת אינה מפריכה השערה — יש לברר שגיאת מדידה בעזרת חזרה.`
+          ]
+        },
+        {
+          prompt: `6. תלמיד ניסח השערת חקר: ״לדעתי כדור מתכת ייצור שקע עמוק יותר מכדור עץ מאותו גודל כי הוא כבד יותר״. מהו הכשל המדעי העיקרי בהשערה זו ביחס למונחון ולחוקי הפיזיקה?`,
+          options: [
+            `הוא השתמש בביטוי ״כבד יותר״ (משקל/מסה גבוהה יותר) במקום לציין ישירות ״בעל אנרגיית גובה גדולה יותר בשל מסה גדולה יותר״ וגם פתח ב״לדעתי״ (ניחוש).`,
+            `אין שום כשל, ניחוש אישי הוא בדיוק השערה.`,
+            `מתכת ועץ הם תמיד בעלי אותה מסה באותו נפח.`,
+            `כדור עץ תמיד נופל מהר יותר מכדור מתכת.`
+          ],
+          correct: 0,
+          source: `מונחון החקר המדעי (סעיף 5) ועקרונות אנרגיית גובה (פרקים 3–4)`,
+          chapterRef: `פרק 4`,
+          explainAll: [
+            `נכון: לפי סעיף 5, השערה מנומקת מתבססת על הידע המדעי (מסה גדולה יותר ← משקל גדול יותר ← אנרגיית גובה גדולה יותר באותו גובה ← העברה של יותר אנרגיה לחול), ולא על ״לדעתי״.`,
+            `שגוי: סעיף 5 מבדיל בין ניחוש סובייקטיבי להשערה מדעית מנומקת.`,
+            `שגוי: למתכת צפיפות גדולה בהרבה ולכן באותו גודל (נפח) מסתה גדולה יותר.`,
+            `שגוי: בהזנחת התנגדות אוויר, גופים נופלים באותה תאוצה, אך למתכת יש יותר אנרגיה בגלל המסה הגדולה יותר.`
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // APPLICATION STATE (Persisted via localStorage)
+    // =========================================================================
+    const STORAGE_KEY = `mass-weight-energy-v1`;
+
+    let appState = {
+      difficulty: `medium`,
+      planet: `earth`,
+      mass: 10,
+      ehMass: 10,
+      ehHeight: 12,
+      ehRef: 0,
+      completedChapters: [],       // ['ch1', 'ch2', ...]
+      masteredCards: [],           // ['fc1', 'fc2', ...]
+      chapterQuizSolved: {},       // { 'ch1_medium': true, ... }
+      examAnswers: {},             // { 'medium': { 0: 1, ... } }
+      examSubmitted: {}            // { 'medium': true }
+    };
+
+    let cardFilter = `all`;
+    let revealedCards = {};
+    let currentDropHeight = 12;
+    let dropAnimId = null;
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE
+    // =========================================================================
+    async function initApp() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const saved = raw ? JSON.parse(raw) : null;
+        if (saved && typeof saved === `object`) {
+          appState = {
+            ...appState,
+            ...saved,
+            completedChapters: Array.isArray(saved.completedChapters) ? saved.completedChapters : [],
+            masteredCards: Array.isArray(saved.masteredCards) ? saved.masteredCards : [],
+            chapterQuizSolved: saved.chapterQuizSolved && typeof saved.chapterQuizSolved === `object` ? saved.chapterQuizSolved : {},
+            examAnswers: saved.examAnswers && typeof saved.examAnswers === `object` ? saved.examAnswers : {},
+            examSubmitted: saved.examSubmitted && typeof saved.examSubmitted === `object` ? saved.examSubmitted : {}
+          };
+        }
+      } catch (e) {
+        // Proceed with defaults if storage is unavailable
+      }
+
+      currentDropHeight = appState.ehHeight;
+
+      // Sync UI inputs from restored state
+      const mSlider = document.getElementById(`mass-slider`);
+      const mNum = document.getElementById(`mass-number`);
+      if (mSlider) mSlider.value = appState.mass;
+      if (mNum) mNum.value = appState.mass;
+
+      const ehMSlider = document.getElementById(`eh-mass-slider`);
+      const ehMNum = document.getElementById(`eh-mass-number`);
+      if (ehMSlider) ehMSlider.value = appState.ehMass;
+      if (ehMNum) ehMNum.value = appState.ehMass;
+
+      const ehHSlider = document.getElementById(`eh-height-slider`);
+      const ehHNum = document.getElementById(`eh-height-number`);
+      if (ehHSlider) ehHSlider.value = appState.ehHeight;
+      if (ehHNum) ehHNum.value = appState.ehHeight;
+
+      const ehRef = document.getElementById(`eh-ref-select`);
+      if (ehRef) ehRef.value = String(appState.ehRef);
+
+      applyDifficultyUI();
+      updateGravitySim();
+      updateEnergySim();
+      renderExperimentClassifier();
+      renderFlashcards();
+      renderFinalExam();
+      updateProgressUI();
+
+    }
+
+    async function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore quota / private-mode errors
+      }
+    }
+
+    // =========================================================================
+    // DIFFICULTY SELECTION
+    // =========================================================================
+    function setDifficulty(level) {
+      if (!DIFFICULTY_META[level]) return;
+      appState.difficulty = level;
+      applyDifficultyUI();
+      renderFinalExam();
+      updateProgressUI();
+      persistState();
+    }
+
+    function applyDifficultyUI() {
+      const level = appState.difficulty;
+      const meta = DIFFICULTY_META[level];
+
+      const badge = document.getElementById(`active-level-badge`);
+      if (badge) badge.textContent = `רמה נוכחית: ${meta.label}`;
+
+      const desc = document.getElementById(`difficulty-description`);
+      if (desc) desc.innerHTML = meta.desc;
+
+      const examTag = document.getElementById(`exam-level-tag`);
+      if (examTag) examTag.textContent = `סט שאלות: ${meta.label} (6 שאלות)`;
+
+      [`basic`, `medium`, `hard`].forEach(function(lv) {
+        const btn = document.getElementById(`diff-btn-${lv}`);
+        if (btn) btn.classList.toggle(`active`, lv === level);
+      });
+
+      // Update level callouts in chapters 1-5
+      [`ch1`, `ch2`, `ch3`, `ch4`, `ch5`].forEach(function(ch) {
+        const noteEl = document.getElementById(`${ch}-level-note`);
+        if (noteEl && LEVEL_NOTES[ch]) {
+          noteEl.innerHTML = `<span class="level-callout-label">התאמה לרמה ${meta.label}</span><div>${LEVEL_NOTES[ch][level]}</div>`;
+        }
+      });
+
+      // Render chapter check-yourself quizzes for current level
+      [`ch1`, `ch2`, `ch3`, `ch4`].forEach(function(ch) {
+        renderChapterQuiz(ch);
+      });
+    }
+
+    // =========================================================================
+    // CHAPTER COMPLETION & PROGRESS METER
+    // =========================================================================
+    function toggleChapterComplete(chId) {
+      const idx = appState.completedChapters.indexOf(chId);
+      if (idx === -1) {
+        appState.completedChapters.push(chId);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateProgressUI() {
+      const totalChapters = 5;
+      const totalCards = FLASHCARDS_DATA.length;
+      const totalQuizzes = 5; // 4 chapter checks + 1 final exam
+
+      const doneCh = appState.completedChapters.length;
+      const doneCards = appState.masteredCards.length;
+
+      let doneQuizzes = 0;
+      [`ch1`, `ch2`, `ch3`, `ch4`].forEach(function(ch) {
+        const solvedAny = Object.keys(appState.chapterQuizSolved).some(function(k) {
+          return k.startsWith(ch + `_`) && appState.chapterQuizSolved[k] === true;
+        });
+        if (solvedAny) doneQuizzes++;
+      });
+      const examDoneAny = Object.keys(appState.examSubmitted).some(function(k) {
+        return appState.examSubmitted[k] === true;
+      });
+      if (examDoneAny) doneQuizzes++;
+
+      const pct = Math.round(((doneCh + doneCards + doneQuizzes) / (totalChapters + totalCards + totalQuizzes)) * 100);
+
+      const pctEl = document.getElementById(`progress-percent`);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      const fillEl = document.getElementById(`progress-fill`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const ariaEl = document.getElementById(`progress-bar-aria`);
+      if (ariaEl) ariaEl.setAttribute(`aria-valuenow`, String(pct));
+
+      const sCh = document.getElementById(`stat-chapters`);
+      if (sCh) sCh.textContent = `${doneCh} / ${totalChapters}`;
+
+      const sCards = document.getElementById(`stat-cards`);
+      if (sCards) sCards.textContent = `${doneCards} / ${totalCards}`;
+
+      const sQuiz = document.getElementById(`stat-quizzes`);
+      if (sQuiz) sQuiz.textContent = `${doneQuizzes} / ${totalQuizzes}`;
+
+      const hint = document.getElementById(`progress-hint`);
+      if (hint) {
+        if (pct === 0) hint.textContent = `התחל מהפרק הראשון או קפוץ ישירות למעבדות.`;
+        else if (pct < 50) hint.textContent = `התחלה נהדרת! המשך לסמן פרקים וכרטיסיות ידע.`;
+        else if (pct < 100) hint.textContent = `קרוב לסיום — נותרו עוד מספר צעדים ומבחן מסכם.`;
+        else hint.textContent = `כל הכבוד! השלמת את כל פרקי הלימוד, הכרטיסיות והמבחן.`;
+      }
+
+      // Sync chapter buttons and nav chips
+      [`ch1`, `ch2`, `ch3`, `ch4`, `ch5`].forEach(function(ch) {
+        const isDone = appState.completedChapters.indexOf(ch) !== -1;
+        const btn = document.getElementById(`complete-btn-${ch}`);
+        if (btn) {
+          btn.textContent = isDone ? `הפרק נלמד ✓` : `סמן פרק כנלמד`;
+          btn.classList.toggle(`active`, isDone);
+        }
+        const chip = document.getElementById(`nav-${ch}`);
+        if (chip) chip.classList.toggle(`done`, isDone);
+      });
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `לחץ שוב לאישור איפוס`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `אפס התקדמות`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `אפס התקדמות`;
+      appState.completedChapters = [];
+      appState.masteredCards = [];
+      appState.chapterQuizSolved = {};
+      appState.examAnswers = {};
+      appState.examSubmitted = {};
+      revealedCards = {};
+      applyDifficultyUI();
+      renderFlashcards();
+      renderFinalExam();
+      updateProgressUI();
+      persistState();
+    }
+
+    // =========================================================================
+    // CHAPTER QUIZZES (WITH SPECIFIC FEEDBACK FOR WRONG ANSWERS)
+    // =========================================================================
+    function renderChapterQuiz(ch) {
+      const level = appState.difficulty;
+      const qData = CHAPTER_QUIZZES[ch] && CHAPTER_QUIZZES[ch][level];
+      if (!qData) return;
+
+      const promptEl = document.getElementById(`q-${ch}-prompt`);
+      const optionsEl = document.getElementById(`q-${ch}-options`);
+      const fbEl = document.getElementById(`q-${ch}-feedback`);
+      if (!promptEl || !optionsEl || !fbEl) return;
+
+      promptEl.innerHTML = qData.prompt;
+      optionsEl.innerHTML = ``;
+      fbEl.className = `hidden`;
+      fbEl.innerHTML = ``;
+
+      qData.options.forEach(function(optHtml, idx) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `option-btn`;
+        btn.innerHTML = `<span>${optHtml}</span>`;
+        btn.onclick = function() {
+          answerChapterQuiz(ch, idx);
+        };
+        optionsEl.appendChild(btn);
+      });
+
+      const key = `${ch}_${level}`;
+      if (appState.chapterQuizSolved[key]) {
+        const btns = optionsEl.querySelectorAll(`.option-btn`);
+        if (btns[qData.correct]) btns[qData.correct].classList.add(`is-correct`);
+        fbEl.className = `feedback-box ok`;
+        fbEl.innerHTML = `<strong>נפתר בהצלחה!</strong><div>${qData.rightFeedback}</div>`;
+      }
+    }
+
+    function answerChapterQuiz(ch, chosenIdx) {
+      const level = appState.difficulty;
+      const qData = CHAPTER_QUIZZES[ch] && CHAPTER_QUIZZES[ch][level];
+      if (!qData) return;
+
+      const optionsEl = document.getElementById(`q-${ch}-options`);
+      const fbEl = document.getElementById(`q-${ch}-feedback`);
+      if (!optionsEl || !fbEl) return;
+
+      const btns = optionsEl.querySelectorAll(`.option-btn`);
+      btns.forEach(function(b) {
+        b.classList.remove(`is-correct`, `is-wrong`);
+      });
+
+      if (chosenIdx === qData.correct) {
+        if (btns[chosenIdx]) btns[chosenIdx].classList.add(`is-correct`);
+        fbEl.className = `feedback-box ok`;
+        fbEl.innerHTML = `<strong>תשובה נכונה!</strong><div>${qData.rightFeedback}</div>`;
+        appState.chapterQuizSolved[`${ch}_${level}`] = true;
+        updateProgressUI();
+        persistState();
+      } else {
+        if (btns[chosenIdx]) btns[chosenIdx].classList.add(`is-wrong`);
+        const reason = qData.wrongFeedback[chosenIdx] || `בחירה זו אינה נכונה — נסה לחשוב על הגדרת המושג ולבחור שנית.`;
+        fbEl.className = `feedback-box err`;
+        fbEl.innerHTML = `<strong>לא מדויק — הסבר לטעות:</strong><div>${reason}</div><div class="kicker-magenta">נסה לבחור אפשרות אחרת.</div>`;
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 2 INTERACTIVE GRAVITY LAB (DUAL SYNC + SVG + GRAPH)
+    // =========================================================================
+    function syncMassFromSlider(val) {
+      const num = Math.max(1, Math.min(80, Number(val) || 10));
+      appState.mass = num;
+      const mNum = document.getElementById(`mass-number`);
+      if (mNum) mNum.value = num;
+      updateGravitySim();
+      persistState();
+    }
+
+    function syncMassFromNumber(val) {
+      const num = Math.max(1, Math.min(80, Number(val) || 10));
+      appState.mass = num;
+      const mSlider = document.getElementById(`mass-slider`);
+      if (mSlider) mSlider.value = num;
+      updateGravitySim();
+      persistState();
+    }
+
+    function selectPlanet(planetKey) {
+      if (!PLANETS[planetKey]) return;
+      appState.planet = planetKey;
+      Object.keys(PLANETS).forEach(function(pk) {
+        const btn = document.getElementById(`planet-${pk}`);
+        if (btn) btn.classList.toggle(`active`, pk === planetKey);
+      });
+      updateGravitySim();
+      persistState();
+    }
+
+    function updateGravitySim() {
+      const p = PLANETS[appState.planet] || PLANETS.earth;
+      const m = appState.mass;
+      const w = +(m * p.g).toFixed(1);
+
+      // Update active planet button
+      Object.keys(PLANETS).forEach(function(pk) {
+        const btn = document.getElementById(`planet-${pk}`);
+        if (btn) btn.classList.toggle(`active`, pk === appState.planet);
+      });
+
+      const outM = document.getElementById(`out-mass`);
+      if (outM) outM.innerHTML = `<bdi dir="ltr">${m} kg</bdi>`;
+
+      const outW = document.getElementById(`out-weight`);
+      if (outW) outW.innerHTML = `<bdi dir="ltr">${w} N</bdi>`;
+
+      const outG = document.getElementById(`out-g`);
+      if (outG) outG.innerHTML = `<bdi dir="ltr">${p.g} N/kg</bdi>`;
+
+      // Update SVG Balance Scale block size & readout
+      const svgMass = document.getElementById(`svg-mass-readout`);
+      if (svgMass) svgMass.textContent = `${m} kg`;
+
+      const block = document.getElementById(`scale-block`);
+      if (block) {
+        const h = 14 + Math.round((m / 80) * 26);
+        block.setAttribute(`y`, String(115 - h));
+        block.setAttribute(`height`, String(h));
+      }
+
+      // Update SVG Spring Dynamometer stretch (0 to 2000 N range)
+      const svgWeight = document.getElementById(`svg-weight-readout`);
+      if (svgWeight) svgWeight.textContent = `${w} N`;
+
+      const stretch = Math.min(84, Math.max(12, Math.round((w / 1984) * 84) + 12));
+      const yBottom = 46 + stretch;
+      const springPath = document.getElementById(`svg-spring-path`);
+      if (springPath) {
+        const coils = 7;
+        const step = stretch / coils;
+        let d = `M 132 46`;
+        for (let i = 0; i < coils; i++) {
+          const yMid = 46 + step * (i + 0.5);
+          const xSide = i % 2 === 0 ? 142 : 122;
+          d += ` L ${xSide} ${yMid.toFixed(1)}`;
+        }
+        d += ` L 132 ${yBottom}`;
+        springPath.setAttribute(`d`, d);
+      }
+
+      const hang = document.getElementById(`svg-weight-hang`);
+      if (hang) {
+        hang.setAttribute(`transform`, `translate(0, ${yBottom - 80})`);
+      }
+
+      renderWeightChart(m, w, p);
+    }
+
+    function renderWeightChart(currM, currW, currPlanet) {
+      const svg = document.getElementById(`weight-chart-svg`);
+      if (!svg) return;
+
+      // Chart margins
+      const left = 62, right = 450, top = 25, bottom = 210;
+      const width = right - left;
+      const height = bottom - top;
+      const maxM = 80;
+      const maxW = 2000;
+
+      function xPx(m) { return left + (m / maxM) * width; }
+      function yPx(w) { return bottom - (w / maxW) * height; }
+
+      let html = ``;
+      // Gridlines (dashed, subtle)
+      [0, 500, 1000, 1500, 2000].forEach(function(wTick) {
+        const y = yPx(wTick);
+        if (wTick === 0) {
+          html += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--outline)" stroke-width="2"></line>`;
+        } else {
+          html += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"></line>`;
+        }
+        html += `<text x="${left - 8}" y="${y + 4}" text-anchor="end" font-family="Space Mono, monospace" font-size="11" fill="var(--on-surface-variant)">${wTick}</text>`;
+      });
+
+      [0, 20, 40, 60, 80].forEach(function(mTick) {
+        const x = xPx(mTick);
+        html += `<text x="${x}" y="${bottom + 18}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="var(--on-surface-variant)">${mTick} kg</text>`;
+      });
+
+      // Axis label Y
+      html += `<text x="16" y="${top + 8}" font-size="11" font-weight="700" fill="var(--on-surface)">N</text>`;
+
+      // Plot all planet lines: unselected in context gray, earth comparison if another selected, selected in data-1
+      Object.keys(PLANETS).forEach(function(pk) {
+        const pl = PLANETS[pk];
+        const isSelected = pk === appState.planet;
+        const wEnd = maxM * pl.g;
+        const strokeColor = isSelected ? `var(--data-1)` : (pk === `earth` ? `var(--data-2)` : `var(--data-context)`);
+        const strokeWidth = isSelected ? `3.5` : (pk === `earth` ? `2` : `1.5`);
+
+        html += `<line x1="${xPx(0)}" y1="${yPx(0)}" x2="${xPx(maxM)}" y2="${yPx(wEnd)}" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-linecap="round"></line>`;
+
+        // Direct end label
+        const labelColor = isSelected ? `var(--primary)` : (pk === `earth` ? `var(--tertiary)` : `var(--on-surface-variant)`);
+        html += `<text x="${right + 8}" y="${yPx(wEnd) + 4}" text-anchor="start" font-size="11" font-weight="700" fill="${labelColor}">${pl.name}</text>`;
+      });
+
+      // Marker at current (m, W)
+      const cx = xPx(currM);
+      const cy = yPx(currW);
+      html += `<line x1="${cx}" y1="${bottom}" x2="${cx}" y2="${cy}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 3"></line>`;
+      html += `<circle cx="${cx}" cy="${cy}" r="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"></circle>`;
+      html += `<text x="${Math.min(cx + 8, right - 60)}" y="${Math.max(cy - 10, top + 12)}" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">(${currM}, ${currW} N)</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // CHAPTER 3 ENERGY SIMULATOR (HEIGHT + DROP ANIMATION)
+    // =========================================================================
+    function syncEhMassFromSlider(val) {
+      const num = Math.max(1, Math.min(50, Number(val) || 10));
+      appState.ehMass = num;
+      const el = document.getElementById(`eh-mass-number`);
+      if (el) el.value = num;
+      updateEnergySim();
+      persistState();
+    }
+
+    function syncEhMassFromNumber(val) {
+      const num = Math.max(1, Math.min(50, Number(val) || 10));
+      appState.ehMass = num;
+      const el = document.getElementById(`eh-mass-slider`);
+      if (el) el.value = num;
+      updateEnergySim();
+      persistState();
+    }
+
+    function syncEhHeightFromSlider(val) {
+      const num = Math.max(2, Math.min(20, Number(val) || 12));
+      appState.ehHeight = num;
+      currentDropHeight = num;
+      const el = document.getElementById(`eh-height-number`);
+      if (el) el.value = num;
+      updateEnergySim();
+      persistState();
+    }
+
+    function syncEhHeightFromNumber(val) {
+      const num = Math.max(2, Math.min(20, Number(val) || 12));
+      appState.ehHeight = num;
+      currentDropHeight = num;
+      const el = document.getElementById(`eh-height-slider`);
+      if (el) el.value = num;
+      updateEnergySim();
+      persistState();
+    }
+
+    function updateEnergySim() {
+      cancelAnimationFrame(dropAnimId);
+      const refSel = document.getElementById(`eh-ref-select`);
+      if (refSel) appState.ehRef = Number(refSel.value) || 0;
+
+      // Ensure start height is >= ref level for drop clarity
+      if (currentDropHeight > appState.ehHeight) currentDropHeight = appState.ehHeight;
+
+      renderEnergyFrame(currentDropHeight);
+    }
+
+    function renderEnergyFrame(hNow) {
+      const m = appState.ehMass;
+      const g = 10;
+      const hStart = appState.ehHeight;
+      const hRef = appState.ehRef;
+
+      // Relative height above chosen reference plane
+      const relStart = hStart - hRef;
+      const relNow = hNow - hRef;
+
+      const eTotal = Math.round(m * g * relStart);
+      const eH = Math.round(m * g * relNow);
+      const eK = Math.max(0, Math.round(m * g * (hStart - hNow)));
+
+      const outEh = document.getElementById(`out-eh`);
+      const outEk = document.getElementById(`out-ek`);
+      const outEtot = document.getElementById(`out-etot`);
+      if (outEh) outEh.innerHTML = `<bdi dir="ltr">${eH} J</bdi>`;
+      if (outEk) outEk.innerHTML = `<bdi dir="ltr">${eK} J</bdi>`;
+      if (outEtot) outEtot.innerHTML = `<bdi dir="ltr">${eTotal} J</bdi>`;
+
+      // Map 0..20m to SVG y: 230 (0m) to 40 (20m) -> 190px span
+      function hToY(meters) {
+        return 230 - (meters / 20) * 190;
+      }
+
+      const refY = hToY(hRef);
+      const refLine = document.getElementById(`svg-ref-line`);
+      const refLabel = document.getElementById(`svg-ref-label`);
+      if (refLine) {
+        refLine.setAttribute(`y1`, String(refY));
+        refLine.setAttribute(`y2`, String(refY));
+      }
+      if (refLabel) {
+        refLabel.setAttribute(`y`, String(refY - 6));
+        refLabel.textContent = `ייחוס (${hRef} m)`;
+      }
+
+      const ballY = hToY(hNow);
+      const ball = document.getElementById(`svg-drop-ball`);
+      const ballTxt = document.getElementById(`svg-ball-height-txt`);
+      if (ball) ball.setAttribute(`cy`, String(ballY));
+      if (ballTxt) {
+        ballTxt.setAttribute(`y`, String(ballY + 4));
+        ballTxt.textContent = `${hNow.toFixed(1)}m`;
+      }
+
+      // Scale bars against max possible energy (50kg * 10 * 20m = 10,000 J) or local total
+      const scaleMax = Math.max(100, Math.abs(eTotal), eK);
+      const maxBarH = 155;
+
+      function setBar(id, val) {
+        const rect = document.getElementById(id);
+        if (!rect) return;
+        const bh = val >= 0 ? Math.min(maxBarH, Math.round((val / scaleMax) * maxBarH)) : 0;
+        rect.setAttribute(`y`, String(205 - bh));
+        rect.setAttribute(`height`, String(bh));
+      }
+
+      setBar(`bar-eh`, eH);
+      setBar(`bar-ek`, eK);
+      setBar(`bar-etot`, eTotal);
+    }
+
+    function triggerDropAnimation() {
+      cancelAnimationFrame(dropAnimId);
+      const hStart = appState.ehHeight;
+      const hTarget = Math.min(hStart, appState.ehRef);
+      currentDropHeight = hStart;
+      const startTime = performance.now();
+      const duration = 900; // ms, smooth and < 2s
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        // Quadratic gravity fall curve: h(t) = hStart - (hStart - hTarget) * t^2
+        const easeFall = t * t;
+        currentDropHeight = hStart - (hStart - hTarget) * easeFall;
+        renderEnergyFrame(currentDropHeight);
+        if (t < 1) {
+          dropAnimId = requestAnimationFrame(step);
+        }
+      }
+      dropAnimId = requestAnimationFrame(step);
+    }
+
+    function resetDropAnimation() {
+      cancelAnimationFrame(dropAnimId);
+      currentDropHeight = appState.ehHeight;
+      renderEnergyFrame(currentDropHeight);
+    }
+
+    // =========================================================================
+    // CHAPTER 4 SCIENTIFIC INQUIRY EXPERIMENT CLASSIFIER
+    // =========================================================================
+    function renderExperimentClassifier() {
+      const sel = document.getElementById(`exp-scenario-select`);
+      const container = document.getElementById(`classifier-rows`);
+      const fb = document.getElementById(`classifier-feedback`);
+      const status = document.getElementById(`classifier-status`);
+      if (!sel || !container) return;
+
+      const scenario = EXPERIMENT_SCENARIOS[sel.value] || EXPERIMENT_SCENARIOS.sand;
+      if (fb) {
+        fb.className = `hidden`;
+        fb.innerHTML = ``;
+      }
+      if (status) status.textContent = ``;
+
+      let html = `<div class="ink-block-recessed"><strong>השערת חקר מנומקת לדוגמה:</strong> ${scenario.hypothesis}</div>`;
+      scenario.items.forEach(function(item, idx) {
+        html += `
+          <div class="classifier-row">
+            <div>
+              <label class="field-label" for="cls-select-${idx}">${item.text}</label>
+            </div>
+            <div>
+              <select id="cls-select-${idx}" aria-label="תפקיד הגורם ${item.text}">
+                <option value="">בחר תפקיד מדעי…</option>
+                <option value="independent">גורם משפיע (משתנה בלתי תלוי)</option>
+                <option value="dependent">גורם מושפע (משתנה תלוי)</option>
+                <option value="constant">גורם קבוע (בידוד משתנים)</option>
+                <option value="control">בקרה וחזרות</option>
+              </select>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function checkExperimentClassifier() {
+      const sel = document.getElementById(`exp-scenario-select`);
+      const fb = document.getElementById(`classifier-feedback`);
+      const status = document.getElementById(`classifier-status`);
+      if (!sel || !fb) return;
+
+      const scenario = EXPERIMENT_SCENARIOS[sel.value] || EXPERIMENT_SCENARIOS.sand;
+      let correctCount = 0;
+      let missing = false;
+      let detailsHtml = `<ul class="distractor-list">`;
+
+      scenario.items.forEach(function(item, idx) {
+        const s = document.getElementById(`cls-select-${idx}`);
+        const val = s ? s.value : ``;
+        if (!val) missing = true;
+        const ok = val === item.answer;
+        if (ok) correctCount++;
+        detailsHtml += `<li><strong>${item.text}:</strong> ${ok ? `סיווג נכון!` : `סיווג לא מדויק.`} ${item.explain}</li>`;
+      });
+      detailsHtml += `</ul>`;
+
+      if (missing) {
+        if (status) status.textContent = `בחר תפקיד מדעי עבור כל ארבעת המרכיבים לפני הבדיקה.`;
+        return;
+      }
+      if (status) status.textContent = `נכונים: ${correctCount} מתוך ${scenario.items.length}`;
+
+      fb.className = correctCount === scenario.items.length ? `feedback-box ok` : `feedback-box err`;
+      fb.innerHTML = `<strong>${correctCount === scenario.items.length ? `מערך חקר מושלם!` : `יש לבחון מחדש חלק מההגדרות:`}</strong>${detailsHtml}`;
+    }
+
+    // =========================================================================
+    // INTERACTIVE KNOWLEDGE FLASHCARDS
+    // =========================================================================
+    function setCardFilter(filter) {
+      cardFilter = filter;
+      [`all`, `todo`, `done`].forEach(function(f) {
+        const btn = document.getElementById(`filter-cards-${f}`);
+        if (btn) btn.classList.toggle(`active`, f === filter);
+      });
+      renderFlashcards();
+    }
+
+    function toggleCardReveal(cardId) {
+      revealedCards[cardId] = !revealedCards[cardId];
+      renderFlashcards();
+    }
+
+    function toggleCardMastered(cardId) {
+      const idx = appState.masteredCards.indexOf(cardId);
+      if (idx === -1) {
+        appState.masteredCards.push(cardId);
+      } else {
+        appState.masteredCards.splice(idx, 1);
+      }
+      renderFlashcards();
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById(`flashcard-grid`);
+      if (!grid) return;
+
+      const filtered = FLASHCARDS_DATA.filter(function(card) {
+        const isMastered = appState.masteredCards.indexOf(card.id) !== -1;
+        if (cardFilter === `done`) return isMastered;
+        if (cardFilter === `todo`) return !isMastered;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="ink-block"><p>אין כרטיסיות בסינון זה כרגע. החלף ל״הכל״ כדי לראות את כל 8 הכרטיסיות.</p></div>`;
+        return;
+      }
+
+      let html = ``;
+      filtered.forEach(function(card) {
+        const isOpen = !!revealedCards[card.id];
+        const isMastered = appState.masteredCards.indexOf(card.id) !== -1;
+        html += `
+          <article class="flashcard ${isMastered ? `mastered` : ``}">
+            <div>
+              <span class="kicker-magenta">${card.tag}</span>
+              <h3>${card.term}</h3>
+            </div>
+            ${isOpen ? `
+              <div class="flashcard-answer">
+                <div>${card.def}</div>
+                <span class="stamp-source">מקור: ${card.source}</span>
+              </div>
+            ` : `<p style="color: var(--on-surface-variant);">נסה לנסח לעצמך את ההגדרה ורק אז הצג את התשובה.</p>`}
+            <div class="flashcard-actions">
+              <button type="button" class="btn btn-secondary" onclick="toggleCardReveal('${card.id}')">${isOpen ? `הסתר תשובה` : `הצג תשובה`}</button>
+              <button type="button" class="btn btn-outline ${isMastered ? `active` : ``}" onclick="toggleCardMastered('${card.id}')">${isMastered ? `נשלט ✓` : `סמן כנשלט`}</button>
+            </div>
+          </article>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    // =========================================================================
+    // COMPREHENSIVE FINAL EXAM
+    // =========================================================================
+    function renderFinalExam() {
+      const level = appState.difficulty;
+      const questions = FINAL_EXAM_BANK[level] || FINAL_EXAM_BANK.medium;
+      const container = document.getElementById(`exam-questions-container`);
+      const summaryEl = document.getElementById(`exam-summary-container`);
+      const statusEl = document.getElementById(`exam-status-msg`);
+      if (!container || !summaryEl) return;
+
+      const userAnswers = appState.examAnswers[level] || {};
+      const isSubmitted = !!appState.examSubmitted[level];
+
+      if (statusEl) statusEl.textContent = ``;
+
+      let html = ``;
+      let scoreCount = 0;
+      const weakChapters = [];
+
+      questions.forEach(function(q, qIdx) {
+        const chosen = userAnswers[qIdx];
+        const hasChosen = typeof chosen === `number`;
+        const isRight = hasChosen && chosen === q.correct;
+        if (isSubmitted && isRight) scoreCount++;
+        if (isSubmitted && !isRight && weakChapters.indexOf(q.chapterRef) === -1) {
+          weakChapters.push(q.chapterRef);
+        }
+
+        html += `
+          <article class="quiz-card">
+            <div>
+              <span class="kicker-magenta">שאלה ${qIdx + 1} מתוך ${questions.length} · רמה ${DIFFICULTY_META[level].label}</span>
+              <h3>${q.prompt}</h3>
+            </div>
+            <div class="options-list">
+        `;
+
+        q.options.forEach(function(optHtml, optIdx) {
+          let cls = `option-btn`;
+          if (isSubmitted) {
+            if (optIdx === q.correct) cls += ` is-correct`;
+            else if (chosen === optIdx) cls += ` is-wrong`;
+          } else if (chosen === optIdx) {
+            cls += ` selected`;
+          }
+          html += `
+            <button type="button" class="${cls}" ${isSubmitted ? `disabled` : ``} onclick="selectExamOption(${qIdx}, ${optIdx})">
+              <span>${optHtml}</span>
+            </button>
+          `;
+        });
+
+        html += `</div>`;
+
+        if (isSubmitted) {
+          html += `
+            <div class="feedback-box ${isRight ? `ok` : `err`}">
+              <strong>${isRight ? `ענית נכון!` : `תשובה שגויה — התשובה הנכונה היא אפשרות ${q.correct + 1}`}</strong>
+              <div>הסבר מלא לכל האפשרויות:</div>
+              <ul class="distractor-list">
+          `;
+          q.explainAll.forEach(function(expText, idx) {
+            const prefix = idx === q.correct ? `<strong>נכון:</strong>` : (idx === chosen ? `<strong>בחירתך (שגוי):</strong>` : `<strong>שגוי:</strong>`);
+            html += `<li>${prefix} ${expText}</li>`;
+          });
+          html += `
+              </ul>
+              <span class="stamp-source">מקור: ${q.source}</span>
+            </div>
+          `;
+        }
+
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+
+      if (isSubmitted) {
+        const pct = Math.round((scoreCount / questions.length) * 100);
+        const recText = weakChapters.length > 0
+          ? `מומלץ לחזור לרענון ב: ${weakChapters.join(`, `)}.`
+          : `שליטה מלאה! אפשר לנסות את רמת הקושי הגבוהה יותר.`;
+        summaryEl.className = `exam-summary-banner`;
+        summaryEl.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h3>תוצאות המבחן המסכם (${DIFFICULTY_META[level].label})</h3>
+            <span class="stamp">${scoreCount} / ${questions.length} (${pct}%)</span>
+          </div>
+          <p style="margin: 0;">${recText}</p>
+        `;
+      } else {
+        summaryEl.className = `hidden`;
+        summaryEl.innerHTML = ``;
+      }
+    }
+
+    function selectExamOption(qIdx, optIdx) {
+      const level = appState.difficulty;
+      if (appState.examSubmitted[level]) return;
+      if (!appState.examAnswers[level]) appState.examAnswers[level] = {};
+      appState.examAnswers[level][qIdx] = optIdx;
+      renderFinalExam();
+      persistState();
+    }
+
+    function submitFinalExam() {
+      const level = appState.difficulty;
+      const questions = FINAL_EXAM_BANK[level] || FINAL_EXAM_BANK.medium;
+      const userAnswers = appState.examAnswers[level] || {};
+      const answeredCount = Object.keys(userAnswers).length;
+      const statusEl = document.getElementById(`exam-status-msg`);
+
+      if (answeredCount < questions.length) {
+        if (statusEl) statusEl.textContent = `ענית על ${answeredCount} מתוך ${questions.length} שאלות. יש לענות על כולן לפני הבדיקה.`;
+        return;
+      }
+
+      appState.examSubmitted[level] = true;
+      renderFinalExam();
+      updateProgressUI();
+      persistState();
+      const summary = document.getElementById(`exam-summary-container`);
+      if (summary) summary.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function resetFinalExam() {
+      const level = appState.difficulty;
+      appState.examAnswers[level] = {};
+      appState.examSubmitted[level] = false;
+      renderFinalExam();
+      updateProgressUI();
+      persistState();
+    }
+
+    function exportStudyReport() {
+      const level = appState.difficulty;
+      const questions = FINAL_EXAM_BANK[level] || FINAL_EXAM_BANK.medium;
+      const userAnswers = appState.examAnswers[level] || {};
+      const isSubmitted = !!appState.examSubmitted[level];
+
+      let scoreText = `המבחן ברמה זו טרם הוגש.`;
+      if (isSubmitted) {
+        let right = 0;
+        questions.forEach(function(q, idx) {
+          if (userAnswers[idx] === q.correct) right++;
+        });
+        scoreText = `ציון מבחן (${DIFFICULTY_META[level].label}): ${right} מתוך ${questions.length}`;
+      }
+
+      const report = [
+        `דוח התקדמות אישי — מסה, משקל ואנרגיית גובה`,
+        `==============================================`,
+        `רמת קושי פעילה: ${DIFFICULTY_META[level].label}`,
+        `פרקים שהושלמו: ${appState.completedChapters.length} מתוך 5 (${appState.completedChapters.join(`, `) || `אין`})`,
+        `כרטיסיות ידע שנשלטו: ${appState.masteredCards.length} מתוך ${FLASHCARDS_DATA.length}`,
+        scoreText,
+        ``,
+        `מקורות משולבים: מונחון לתהליך החקר המדעי (המחברת) + עקרונות הפיזיקה הקלאסית.`
+      ].join(`\n`);
+
+      const blob = new Blob([report], { type: `text/plain;charset=UTF-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `mass-weight-energy-report.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      const statusEl = document.getElementById(`exam-status-msg`);
+      if (statusEl) statusEl.textContent = `הדוח ירד למחשב.`;
+    }
+
+    // Boot application
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
